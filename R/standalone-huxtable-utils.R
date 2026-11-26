@@ -1,7 +1,7 @@
 # ---
 # repo: terminological/ggrrr
 # file: standalone-huxtable-utils.R
-# last-updated: 2024-06-06
+# last-updated: 2026-11-19
 # license: https://unlicense.org
 # imports:
 #    - dplyr
