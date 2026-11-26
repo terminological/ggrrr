@@ -1,7 +1,7 @@
 # ---
 # repo: terminological/ggrrr
 # file: standalone-file-output-utils.R
-# last-updated: 2026-11-19
+# last-updated: 2026-11-26
 # license: https://unlicense.org
 # dependencies:
 # - standalone-directory-utils.R
@@ -127,6 +127,7 @@ std_size = list(
 #' @concept output
 #' @unit
 #' # no test possible: this will be skipped
+#' testthat::skip_on_cran()
 #' try(.find_chrome())
 .find_chrome = function() {
   switch(
@@ -191,6 +192,8 @@ std_size = list(
 #' @concept output
 #' @unit
 #'
+#' testthat::skip_on_cran()
+#'
 #' tryCatch(.find_chrome(), error = function(e) testthat::skip())
 #'
 #' plot = ggplot2::ggplot(ggplot2::diamonds, ggplot2::aes(x=carat,y=price,color = color))+
@@ -221,6 +224,15 @@ std_size = list(
   if (!fs::file_exists(svgFile)) {
     stop("SVG file does not exist: ", svgFile)
   }
+
+  # 1. Create an isolated temp folder strictly inside R's session tempdir()
+  chrome_dir = tempfile("chrome_print_", tmpdir = tempdir())
+  dir.create(chrome_dir, recursive = TRUE)
+  on.exit(
+    unlink(chrome_dir, recursive = TRUE, force = TRUE),
+    add = TRUE
+  )
+
   tmp_html = tempfile(fileext = ".html")
   html = sprintf(
     "
@@ -261,6 +273,8 @@ window.onload = init;
       "--headless",
       "--disable-gpu",
       "--no-pdf-header-footer",
+      paste0("--user-data-dir=", file.path(chrome_dir, "profile")),
+      paste0("--disk-cache-dir=", file.path(chrome_dir, "cache")),
       sprintf("--print-to-pdf=%s", pdfFile),
       tmp_html
     ),
@@ -290,6 +304,8 @@ window.onload = init;
 #'
 #' @unit
 #'
+#' testthat::skip_on_cran()
+#'
 #' tryCatch(.find_chrome(), error = function(e) testthat::skip())
 #'
 #' hux = iris %>% huxtable::as_hux() %>% huxtable::theme_mondrian(font="Roboto")
@@ -298,11 +314,9 @@ window.onload = init;
 #' testthat::expect_no_error({
 #'   tmp = .print_html_with_chrome(html,maxWidth = 5,maxHeight = std_size$A4$height)
 #' })
+#'
 #' # browseURL(tmp)
-#'
 #' # exact binary copy may depend on versions of chrome etc:
-#'
-#'
 #' # The resulting pdf has fonts embedded & is multipage.
 .print_html_with_chrome = function(
   htmlFragment,
@@ -350,6 +364,15 @@ window.onload = init;
     htmlFragment
   )
   readr::write_file(html, tmp_html)
+
+  # Create an isolated temp folder strictly inside R's session tempdir()
+  chrome_dir = tempfile("chrome_print_", tmpdir = tempdir())
+  dir.create(chrome_dir, recursive = TRUE)
+  on.exit(
+    unlink(chrome_dir, recursive = TRUE, force = TRUE),
+    add = TRUE
+  )
+
   out = system2(
     chromeBinary,
     # args=c("--headless", "--disable-gpu", "--no-pdf-header-footer", sprintf("--print-to-pdf=%s",pdfFile),tmp_html),
@@ -357,6 +380,8 @@ window.onload = init;
       "--headless",
       "--no-pdf-header-footer",
       "--disable-gpu",
+      paste0("--user-data-dir=", file.path(chrome_dir, "profile")),
+      paste0("--disk-cache-dir=", file.path(chrome_dir, "cache")),
       sprintf("--print-to-pdf=%s", pdfFile),
       tmp_html
     ),
@@ -381,6 +406,7 @@ window.onload = init;
 #' @concept output
 #'
 #' @unit
+#' testthat::skip_on_cran()
 #' hux = iris %>% huxtable::as_hux() %>% huxtable::theme_mondrian(font="Arial")
 #' html = hux %>% huxtable::to_html()
 #' tmp = .print_html_with_chrome(html,maxWidth = std_size$A4$width,maxHeight = std_size$A4$height)
@@ -863,6 +889,9 @@ knit_print.rendered_plot = function(x, options, ...) {
 #' @keywords internal
 #' @concept output
 #' @unit
+#'
+#' testthat::skip_on_cran()
+#'
 #' hux = iris %>% huxtable::as_hux() %>%
 #'   huxtable::theme_mondrian(font="Roboto")
 #' out = .hux_save_as(hux, tempfile())
