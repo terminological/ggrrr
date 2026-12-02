@@ -1,7 +1,7 @@
 # ---
 # repo: terminological/ggrrr
 # file: standalone-file-output-utils.R
-# last-updated: 2026-11-30
+# last-updated: 2026-12-02
 # license: https://unlicense.org
 # dependencies:
 # - standalone-directory-utils.R
@@ -28,6 +28,8 @@
 # - systemfonts
 # - utils
 # ---
+
+`%>%` = magrittr::`%>%`
 # This set of functions are implicated in saving files
 
 # Standard sizes ----
