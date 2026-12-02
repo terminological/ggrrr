@@ -1,7 +1,7 @@
 # ---
 # repo: terminological/ggrrr
 # file: standalone-ggplot-utils.R
-# last-updated: 2026-11-26
+# last-updated: 2026-12-02
 # license: https://unlicense.org
 # imports:
 #    - dplyr
@@ -15,7 +15,11 @@
 #    - stringr
 #    - systemfonts
 #    - tibble
+#    - magrittr
 # ---
+
+`%>%` = magrittr::`%>%`
+`%||%` = rlang::`%||%`
 
 # Axes, legends etc ----
 
