@@ -150,8 +150,10 @@ export(struct_flatten)
 export(summarise_with_totals)
 export(time_to_date)
 export(unstable)
-importFrom(grDevices,cairo_pdf)
-importFrom(grDevices,embedFonts)
+importFrom(grDevices,
+  cairo_pdf,
+  embedFonts
+)
 importFrom(grid,drawDetails)
 importFrom(knitr,knit_print)
 importFrom(lifecycle,deprecated)
