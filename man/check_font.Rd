@@ -9,7 +9,7 @@ check_font(family, .legacy = FALSE)
 \arguments{
 \item{family}{a font family name or names}
 
-\item{.legacy}{should we try and register fonts}
+\item{.legacy}{should we try and register fonts (default \code{`FALSE`})}
 }
 \value{
 the font family name if it can be located or an alternative if not.

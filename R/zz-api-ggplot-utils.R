@@ -6,9 +6,11 @@
 #'
 #' @examples
 #' if (interactive()) {
-#'   ggplot2::ggplot(ggplot2::diamonds,
-#'     ggplot2::aes(x=carat,y=price,color=color))+
-#'     ggplot2::geom_point()+
+#'   ggplot2::ggplot(
+#'     ggplot2::diamonds,
+#'     ggplot2::aes(x = carat, y = price, color = color)
+#'   ) +
+#'     ggplot2::geom_point() +
 #'     gg_tiny_theme()
 #' }
 gg_tiny_theme = .gg_tiny_theme
@@ -23,6 +25,7 @@ gg_tiny_theme = .gg_tiny_theme
 gg_set_size_defaults = .gg_set_size_defaults
 
 #' @inherit .gg_pedantic
+#' @inheritDotParams .gg_pedantic
 #' @export
 #' @concept ggplot
 gg_pedantic = .gg_pedantic
@@ -69,20 +72,26 @@ gg_resize_legend = .gg_resize_legend
 #' @examples
 #' # top level function contains `...` and `mapping` extensions points:
 #' myPlot = function(data, formula, ..., mapping = .gg_check_for_aes(...)) {
-#'     xCol = rlang::f_lhs(formula)
-#'     yCol = rlang::f_rhs(formula)
-#'     ggplot2::ggplot(data)+
+#'   xCol = rlang::f_lhs(formula)
+#'   yCol = rlang::f_rhs(formula)
+#'   ggplot2::ggplot(data) +
 #'     gg_layer(
 #'       ggplot2::GeomPoint,
 #'       data = data,
-#'       mapping=ggplot2::aes(x=!!xCol, y=!!yCol, !!!mapping),
+#'       mapping = ggplot2::aes(x = !!xCol, y = !!yCol, !!!mapping),
 #'       ...,
-#'       .default = list(size=10)
-#'      )
+#'       .default = list(size = 10)
+#'     )
 #' }
-#' myPlot(iris, Sepal.Length~Sepal.Width, mapping = ggplot2::aes(colour=Species))
-#' myPlot(iris, Sepal.Length~Petal.Length, mapping = ggplot2::aes(colour=Species), shape="+", size=5)
-#' myPlot(mtcars, mpg~wt, mapping = ggplot2::aes(colour=as.factor(cyl), size=hp))
+#' myPlot(iris, Sepal.Length ~ Sepal.Width, mapping = ggplot2::aes(colour = Species))
+#' myPlot(
+#'   iris,
+#'   Sepal.Length ~ Petal.Length,
+#'   mapping = ggplot2::aes(colour = Species),
+#'   shape = "+",
+#'   size = 5
+#' )
+#' myPlot(mtcars, mpg ~ wt, mapping = ggplot2::aes(colour = as.factor(cyl), size = hp))
 gg_layer = .gg_layer
 
 # drawDetails.watermark <<- function(x, rot = 45, ...){
@@ -99,7 +108,7 @@ gg_layer = .gg_layer
 drawDetails.watermark = function(x, recording) {
   rot = 45
   alpha = 0.1
-  cex <- min(
+  cex = min(
     grid::convertX(grid::unit(0.9, "npc"), "mm", valueOnly = TRUE) /
       grid::convertUnit(
         grid::unit(1, "grobwidth", grid::textGrob(x$lab, rot = rot)),
@@ -154,9 +163,9 @@ gg_watermark = function(
 #'
 #' @examples
 #' library(tidyverse)
-#' ggplot2::ggplot(diamonds, ggplot2::aes(x=price))+
-#'   ggplot2::geom_density()+
-#'   ggplot2::scale_x_continuous(trans="log1p", breaks=ggrrr::breaks_log1p())
+#' ggplot2::ggplot(diamonds, ggplot2::aes(x = price)) +
+#'   ggplot2::geom_density() +
+#'   ggplot2::scale_x_continuous(trans = "log1p", breaks = ggrrr::breaks_log1p())
 breaks_log1p = .gg_breaks_log1p
 
 #' percentage scale
@@ -166,7 +175,7 @@ breaks_log1p = .gg_breaks_log1p
 #' @return A scales object
 #' @export
 #' @concept ggplot
-percent_trans <- function() {
+percent_trans = function() {
   lifecycle::deprecate_stop(
     "0.0.0.9024",
     "percent_trans()",
@@ -188,7 +197,7 @@ percent_trans <- function() {
 #' @examples
 #'
 #' tibble::tibble(pvalue = c(0.001, 0.05, 0.1), fold_change = 1:3) %>%
-#'   ggplot2::ggplot(ggplot2::aes(fold_change , pvalue)) +
+#'   ggplot2::ggplot(ggplot2::aes(fold_change, pvalue)) +
 #'   ggplot2::geom_point() +
 #'   ggplot2::scale_y_continuous(trans = "logit")
 #'
@@ -228,6 +237,7 @@ scale_x_percent = .gg_scale_x_percent
 scale_y_percent = .gg_scale_y_percent
 
 #' @inherit .gg_scale_consistent
+#' @inheritDotParams .gg_scale_consistent
 #' @export
 #' @concept ggplot
 scale_fill_consistent = function(
@@ -240,6 +250,7 @@ scale_fill_consistent = function(
 }
 
 #' @inherit .gg_scale_consistent
+#' @inheritDotParams .gg_scale_consistent
 #' @export
 #' @concept ggplot
 scale_colour_consistent = function(
@@ -265,7 +276,7 @@ scale_colour_consistent = function(
 #' @return A gtable object (i.e. a grob) optionally wrapped as a patchwork plot.
 #' @examples
 #' if (FALSE) {
-#'   gg_simple_table(tibble::tibble(x=c(1,2,3),y=c(5,4,3)),pts=10)
+#'   gg_simple_table(tibble::tibble(x = c(1, 2, 3), y = c(5, 4, 3)), pts = 10)
 #' }
 gg_simple_table = function(df, pts = 8, font = "sans", unwrapped = FALSE) {
   font = ggrrr::check_font(font)
@@ -286,7 +297,7 @@ gg_simple_table = function(df, pts = 8, font = "sans", unwrapped = FALSE) {
       )
     )
     g = gridExtra::tableGrob(d = df, rows = NULL, theme = ttheme)
-    g <- gtable::gtable_add_grob(
+    g = gtable::gtable_add_grob(
       g,
       grobs = grid::segmentsGrob(
         # line across the bottom
@@ -300,7 +311,7 @@ gg_simple_table = function(df, pts = 8, font = "sans", unwrapped = FALSE) {
       l = 1,
       r = ncol(g)
     )
-    g <- gtable::gtable_add_grob(
+    g = gtable::gtable_add_grob(
       g,
       grobs = grid::grobTree(
         grid::segmentsGrob(
@@ -324,7 +335,7 @@ gg_simple_table = function(df, pts = 8, font = "sans", unwrapped = FALSE) {
       l = 1,
       r = ncol(g)
     )
-    #if(!unwrapped) return(patchwork::wrap_ggplot_grob(g))
+    # if(!unwrapped) return(patchwork::wrap_ggplot_grob(g))
     if (!unwrapped) {
       return(patchwork::wrap_elements(g))
     }
@@ -354,9 +365,9 @@ gg_formatted_table = function(
   font = "Roboto",
   ...
 ) {
-  hux = colSpan = rowSpan = y1 = y0 = x0 = x1 = ay0 = ay1 = label = fontName = fontSize = textwidth = width =
+  colSpan = rowSpan = y1 = y0 = x0 = x1 = ay0 = ay1 = label = fontName = fontSize = textwidth = width =
     textheight = height = topBorderWeight = size = bottomBorderWeight = leftBorderWeight = rightBorderWeight =
-      xpos = ypos = vjust = hjust = fontFace = x = y = xend = yend = NULL # remove global binding note
+    xpos = ypos = vjust = hjust = fontFace = x = y = xend = yend = NULL # remove global binding note
 
   lines = ar = NULL
 
@@ -369,15 +380,15 @@ gg_formatted_table = function(
       ...
     )
   }
+  ncol = max(longFormatTable$col + longFormatTable$colSpan - 1)
   if (is.null(colWidths)) {
     colWidths = attr(longFormatTable, "colWidths")
   }
   colWidths = colWidths / sum(colWidths)
-  if (any(is.na(colWidths))) {
-    colWidths = rep(1 / ncol(hux), ncol(hux))
+  if (!length(colWidths) || any(!is.finite(colWidths))) {
+    colWidths = rep(1 / ncol, ncol)
   }
 
-  ncol = max(longFormatTable$col + longFormatTable$colSpan - 1)
   nrow = max(longFormatTable$row + longFormatTable$rowSpan - 1)
 
   # NB: ignores any kind of wrapping.
@@ -567,7 +578,7 @@ gg_formatted_table = function(
 
 
 ## Colour scales ----
-#TODO: this needs a little rethink to maybe extend a scale properly
+# TODO: this needs a little rethink to maybe extend a scale properly
 
 .subtype_pal = function(x, ...) {
   UseMethod(".subtype_pal", x)
@@ -625,7 +636,7 @@ gg_formatted_table = function(
   })
 }
 
-#scales::show_col(.subtype_pal(c("#FF0000","#00FF00","#0000FF"),subclasses = c(3,4,2))(12))
+# scales::show_col(.subtype_pal(c("#FF0000","#00FF00","#0000FF"),subclasses = c(3,4,2))(12))
 .subtype_pal.character = function(
   x,
   ...,
@@ -682,15 +693,15 @@ gg_formatted_table = function(
 #'
 #' # prep some data:
 #' data = ggplot2::diamonds %>%
-#'   dplyr::mutate(color_cut = sprintf("%s (%s)",color,cut)) %>%
-#'   dplyr::group_by(color,cut,color_cut) %>%
+#'   dplyr::mutate(color_cut = sprintf("%s (%s)", color, cut)) %>%
+#'   dplyr::group_by(color, cut, color_cut) %>%
 #'   dplyr::count() %>%
 #'   dplyr::ungroup() %>%
 #'   dplyr::mutate(color_cut = ordered(color_cut))
 #'
 #' # work out the number of subgroups for each group:
 #' subgroups = data %>%
-#'   dplyr::select(color,cut) %>%
+#'   dplyr::select(color, cut) %>%
 #'   dplyr::distinct() %>%
 #'   dplyr::group_by(color) %>%
 #'   dplyr::count() %>%
@@ -698,12 +709,15 @@ gg_formatted_table = function(
 #'
 #' # plot as a horizontal stacked bar chart using color brewer as the main
 #' # colour axis. N.b. having enough different colours here is important
-#' ggplot2::ggplot(data, ggplot2::aes(y=1,x=n, fill=color_cut, color=color_cut))+
-#'   ggplot2::geom_bar(stat="identity",orientation = "y")+
-#'   scale_fill_subtype(.palette = scales::brewer_pal,
-#'     palette="Accent", subclasses = subgroups)+
-#'   scale_colour_subtype(subclasses=subgroups)+
-#'   gg_hide_Y_axis()+
+#' ggplot2::ggplot(data, ggplot2::aes(y = 1, x = n, fill = color_cut, color = color_cut)) +
+#'   ggplot2::geom_bar(stat = "identity", orientation = "y") +
+#'   scale_fill_subtype(
+#'     .palette = scales::brewer_pal,
+#'     palette = "Accent",
+#'     subclasses = subgroups
+#'   ) +
+#'   scale_colour_subtype(subclasses = subgroups) +
+#'   gg_hide_Y_axis() +
 #'   gg_narrow()
 scale_fill_subtype = function(
   .palette,
@@ -760,15 +774,15 @@ scale_fill_subtype = function(
 #'
 #' # prep some data:
 #' data = ggplot2::diamonds %>%
-#'   dplyr::mutate(color_cut = sprintf("%s (%s)",color,cut)) %>%
-#'   dplyr::group_by(color,cut,color_cut) %>%
+#'   dplyr::mutate(color_cut = sprintf("%s (%s)", color, cut)) %>%
+#'   dplyr::group_by(color, cut, color_cut) %>%
 #'   dplyr::count() %>%
 #'   dplyr::ungroup() %>%
 #'   dplyr::mutate(color_cut = ordered(color_cut))
 #'
 #' # work out the number of subgroups for each group:
 #' subgroups = data %>%
-#'   dplyr::select(color,cut) %>%
+#'   dplyr::select(color, cut) %>%
 #'   dplyr::distinct() %>%
 #'   dplyr::group_by(color) %>%
 #'   dplyr::count() %>%
@@ -776,12 +790,15 @@ scale_fill_subtype = function(
 #'
 #' # plot as a horizontal stacked bar chart using color brewer as the main
 #' # colour axis. N.b. having enough different colours here is important
-#' ggplot2::ggplot(data, ggplot2::aes(y=1,x=n, fill=color_cut, color=color_cut))+
-#'   ggplot2::geom_bar(stat="identity",orientation = "y")+
-#'   ggrrr::scale_fill_subtype(.palette = scales::brewer_pal,
-#'     palette="Accent", subclasses = subgroups)+
-#'   ggrrr::scale_colour_subtype(subclasses=subgroups)+
-#'   ggrrr::gg_hide_Y_axis()+
+#' ggplot2::ggplot(data, ggplot2::aes(y = 1, x = n, fill = color_cut, color = color_cut)) +
+#'   ggplot2::geom_bar(stat = "identity", orientation = "y") +
+#'   ggrrr::scale_fill_subtype(
+#'     .palette = scales::brewer_pal,
+#'     palette = "Accent",
+#'     subclasses = subgroups
+#'   ) +
+#'   ggrrr::scale_colour_subtype(subclasses = subgroups) +
+#'   ggrrr::gg_hide_Y_axis() +
 #'   ggrrr::gg_narrow()
 scale_colour_subtype = function(
   subclasses,

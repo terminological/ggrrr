@@ -16,13 +16,13 @@ cumsum, cumprod, cummax, cummin
 \examples{
 # example code
 
-abs.test = function(x,...) {
+abs.test = function(x, ...) {
   x$a = abs(x$a)
   return(x)
 }
 
-x = struct(a=-1,b=2,c=1:3,.class="test")
-y = struct(a=4,b=5,c=1:3,.class="test")
+x = struct(a = -1, b = 2, c = 1:3, .class = "test")
+y = struct(a = 4, b = 5, c = 1:3, .class = "test")
 
 abs.test(x[[1]])
 

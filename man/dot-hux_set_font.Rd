@@ -9,9 +9,9 @@
 \arguments{
 \item{hux}{a huxtable table}
 
-\item{defaultFontSize}{the desired font size}
+\item{defaultFontSize}{the desired font size (default \code{`8`})}
 
-\item{defaultFont}{the desired font}
+\item{defaultFont}{the desired font (default \code{`"Roboto"`})}
 }
 \value{
 the altered huxtable

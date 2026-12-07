@@ -4,18 +4,19 @@
 # last-updated: 2025-10-10
 # license: https://unlicense.org
 # imports:
-# - base
-# - dplyr
-# - ggplot2
-# - glue
-# - grDevices
-# - rlang
-# - stats
-# - stringr
-# - testthat
-# - tibble
+#   - dplyr
+#   - ggplot2
+#   - glue
+#   - grDevices
+#   - rlang
+#   - stats
+#   - stringr
+#   - testthat
+#   - tibble
+#   - magrittr
 # ---
-# This set of functions involve formatting
+
+`%>%` = magrittr::`%>%`
 
 #' `sprintf` with a list(ish) input
 #'
@@ -185,7 +186,7 @@
 #' ggplot2::ggplot()+ggplot2::xlab(.pdf_safe("\u00B1\u221E"))
 .pdf_safe = function(label, alt = label) {
   if (names(grDevices::dev.cur()) == "pdf") {
-    alt = iconv(alt, from = 'UTF-8', to = 'ASCII//TRANSLIT')
+    alt = iconv(alt, from = "UTF-8", to = "ASCII//TRANSLIT")
     return(alt)
   }
   return(label)
@@ -201,7 +202,7 @@
 #' @returns An regex that matches the literal string x
 #' @keywords internal
 .escape_regex = function(x) {
-  chars <- c(
+  chars = c(
     "*",
     ".",
     "?",
@@ -297,8 +298,8 @@
 #' )
 #'
 #' testthat::expect_equal(
-#'   rlang::hash(iris %>% dplyr::group_by(Species) %>% .sprintf_quant()),
-#'   "21fda821e7c7b1005517706f1c9a619a"
+#'   iris %>% dplyr::group_by(Species) %>% .sprintf_quant() %>% dplyr::pull(Sepal.Length),
+#'   c("5.00 [4.40 – 5.70]", "5.90 [5.00 – 6.88]", "6.50 [5.62 – 7.70]")
 #' )
 .sprintf_quant = function(
   x,

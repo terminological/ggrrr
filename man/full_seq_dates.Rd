@@ -9,11 +9,11 @@ full_seq_dates(dates, period = "1 day", anchor = "start", fmt = "\%d \%b")
 \arguments{
 \item{dates}{a vector of dates, possibly including NA values}
 
-\item{period}{the gap between observations as a number or, a negative number means the resulting sequence defines a end of time periods, a positive defines the beginning. may be an integer number of days, or a text string like '2 weeks', '-1 month', etc.}
+\item{period}{the gap between observations as a number or, a negative number means the resulting sequence defines a end of time periods, a positive defines the beginning. may be an integer number of days, or a text string like '2 weeks', '-1 month', etc. (default \code{`"1 day"`})}
 
-\item{anchor}{defines the day of week the periods start or end. either "start", "end", a day of the week, or a date}
+\item{anchor}{defines the day of week the periods start or end. either "start", "end", a day of the week, or a date (default \code{`"start"`})}
 
-\item{fmt}{a strptime formatting string for date range labels.}
+\item{fmt}{a strptime formatting string for date range labels. (default \code{`"\%d \%b"`})}
 }
 \value{
 a vector of dates for complete between the minimum and maximum of dates, on the day of week of the anchoring date

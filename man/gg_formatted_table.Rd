@@ -15,11 +15,11 @@ gg_formatted_table(
 \arguments{
 \item{longFormatTable}{a table - usually converted using as.long_format_table()}
 
-\item{colWidths}{(optional) the relative widths of the columns.}
+\item{colWidths}{(optional) the relative widths of the columns. (default \code{`NULL`})}
 
-\item{tableWidthInches}{the maximum desired width of the plot. Text will be scaled to fit this width.}
+\item{tableWidthInches}{the maximum desired width of the plot. Text will be scaled to fit this width. (default \code{`5.9`})}
 
-\item{font}{the default font family}
+\item{font}{the default font family (default \code{`"Roboto"`})}
 
 \item{...}{passed to as.long_format_table if and only if the input is not already in that format.}
 }

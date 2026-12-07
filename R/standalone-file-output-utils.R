@@ -1009,7 +1009,9 @@ knit_print.rendered_plot = function(x, options, ...) {
 
     if ("html" %in% formats) {
       style_dec = ""
-      fonts = .hux_used_fonts(hux)
+      # fonts used:
+      tmp2 = attributes(hux)
+      fonts = unique(as.vector(tmp2$font))
       webfonts = webfontFinder(fonts)
       if (length(webfonts) > 0) {
         style_dec = sprintf(

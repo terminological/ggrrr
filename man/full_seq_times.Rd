@@ -15,11 +15,11 @@ full_seq_times(
 \arguments{
 \item{timepoints}{a set of timepoints relating to data}
 
-\item{period}{the desired interval between time points, e.g. "1 day". negative periods define the intervals as closed on the left}
+\item{period}{the desired interval between time points, e.g. "1 day". negative periods define the intervals as closed on the left (default \code{`unit`})}
 
-\item{unit}{the unit of the timepoints in terms of "1 week"}
+\item{unit}{the unit of the timepoints in terms of "1 week" (default \code{`attr(timepoints, "unit")`})}
 
-\item{day_zero}{the origin of the timepoints}
+\item{day_zero}{the origin of the timepoints (default \code{`attr(timepoints, "day_zero")`})}
 
 \item{...}{passed to 'full_seq_dates()', paricularly anchor, and fmt, to define the day of week of the new sequence and the format of the labels.}
 }

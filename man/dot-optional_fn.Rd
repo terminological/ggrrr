@@ -18,7 +18,7 @@
 
 \item{name}{the function you wish to use}
 
-\item{alt}{a function that can be used instead}
+\item{alt}{a function that can be used instead (default \code{`function(...) {     stop("function `", pkg, "::", name, "(...)` not available") }`})}
 }
 \value{
 the function you want if available or the alternative

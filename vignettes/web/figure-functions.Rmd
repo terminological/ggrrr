@@ -30,21 +30,34 @@ out = outputter(normalizePath(tempdir(), mustWork = FALSE),datedFile = FALSE,dat
 ```{r}
 
 ggrrr::gg_pedantic()
-plot = ggplot(diamonds, aes(x=carat,y=price,color = color))+
-  geom_point()+annotate("label",x=2,y=10000,label="Hello \u2014 world", family="Kings")+labs(tag = "A")+xlab("Carat\u2082")+ylab("price\u2265")
+plot = ggplot2::ggplot(
+    diamonds, 
+    ggplot2::aes(x=carat,y=price,color = color)
+  )+
+  ggplot2::geom_point()+
+  ggplot2::annotate("label",x=2,y=10000,label="Hello \u2014 world", family="Kings")+
+  ggplot2::labs(tag = "A")+
+  ggplot2::xlab("Carat\u2082")+
+  ggplot2::ylab("price\u2265")
 plot
 ```
 
 There are utility functions to switch off various bits of the plot
 
 ```{r}
-plot+gg_hide_X_axis()+gg_hide_Y_axis()+gg_hide_legend()
+plot+
+  ggrrr::gg_hide_X_axis()+
+  ggrrr::gg_hide_Y_axis()+
+  ggrrr::gg_hide_legend()
 ```
 
 to control the legend size, arrange the plot to fit a narrower space and put a watermark in the plot
 
 ```{r}
-plot+gg_narrow()+gg_resize_legend(spaceLegend = 1,pointSize = 4,textSize = 12)+gg_watermark("PRELIM")
+plot+
+  ggrrr::gg_narrow()+
+  ggrrr::gg_resize_legend(spaceLegend = 1,pointSize = 4,textSize = 12)+
+  ggrrr::gg_watermark("PRELIM")
 
 ```
 
@@ -54,17 +67,19 @@ A simple table as a ggplot grob makes it easier to combine plots and tables. Thi
 
 ```{r}
 tableExample = diamonds %>% 
-  mutate(size = cut(carat, breaks=c(-Inf,quantile(carat, probs = c(0.25,0.75)),Inf), labels=c("small","medium","large")) %>% as.factor()) %>%
-  group_by(size,cut) %>%
-  summarise(
-    N = n(),
-    depth = sprintf_list("%1.2f (IQR %1.2f \u2014 %1.2f)", quantile(depth,c(0.5,0.25,0.75))),
-    price = sprintf_list("%1.0f (IQR %1.0f \u2014 %1.0f)", quantile(price,c(0.5,0.25,0.75)))
+  dplyr::mutate(size = cut(carat, breaks=c(-Inf,stats::quantile(carat, probs = c(0.25,0.75)),Inf), labels=c("small","medium","large")) %>% as.factor()) %>%
+  dplyr::group_by(size,cut) %>%
+  dplyr::summarise(
+    N = dplyr::n(),
+    depth = ggrrr::sprintf_list("%1.2f (IQR %1.2f \u2014 %1.2f)", stats::quantile(depth,c(0.5,0.25,0.75))),
+    price = ggrrr::sprintf_list("%1.0f (IQR %1.0f \u2014 %1.0f)", stats::quantile(price,c(0.5,0.25,0.75)))
   )
   
 
-tbl = tableExample %>% gg_simple_table(font = "Roboto")
-p2 = plot+tbl+labs(tag = "B")+patchwork::plot_layout(ncol=1)
+tbl = tableExample %>% ggrrr::gg_simple_table(font = "Roboto")
+p2 = plot+tbl+
+  ggplot2::labs(tag = "B")+
+  patchwork::plot_layout(ncol=1)
 p2
 ```
 
@@ -77,7 +92,8 @@ This is annoying when you are designing a plot for publication and the label siz
 
 ```{r}
 f = out("figure1")
-tmp = p2 %>% gg_save_as(out("figure1"),size = std_size$two_third)
+tmp = p2 %>% 
+  ggrrr::gg_save_as(out("figure1"),size = std_size$two_third)
 ```
 
 ```{r}
@@ -89,16 +105,16 @@ For this annotating an unwrapped grob is needed e.g.:
 
 ```{r}
 tableExample2 = diamonds %>% 
-  mutate(size = cut(carat, breaks=c(-Inf,quantile(carat, probs = c(0.25,0.75)),Inf), labels=c("small","medium","large")) %>% as.factor()) %>%
-  group_by(size) %>%
-  summarise(
-    N = n(),
-    depth = sprintf_list("%1.2f (IQR %1.2f \u2014 %1.2f)", quantile(depth,c(0.5,0.25,0.75))),
-    price = sprintf_list("%1.0f (IQR %1.0f \u2014 %1.0f)", quantile(price,c(0.5,0.25,0.75)))
+  dplyr::mutate(size = cut(carat, breaks=c(-Inf,stats::quantile(carat, probs = c(0.25,0.75)),Inf), labels=c("small","medium","large")) %>% as.factor()) %>%
+  dplyr::group_by(size) %>%
+  dplyr::summarise(
+    N = dplyr::n(),
+    depth = ggrrr::sprintf_list("%1.2f (IQR %1.2f \u2014 %1.2f)", stats::quantile(depth,c(0.5,0.25,0.75))),
+    price = ggrrr::sprintf_list("%1.0f (IQR %1.0f \u2014 %1.0f)", stats::quantile(price,c(0.5,0.25,0.75)))
   )
 
-tbl2 = tableExample2 %>% gg_simple_table(font = "Roboto",unwrapped = TRUE)
-plot+annotation_custom(tbl2)
+tbl2 = tableExample2 %>% ggrrr::gg_simple_table(font = "Roboto",unwrapped = TRUE)
+plot+ggplot2::annotation_custom(tbl2)
 
 ```
 
@@ -106,14 +122,14 @@ laying these tables out is tricky, and is worth looking at the `ggpp` package fo
 
 # Scaling tables to fit
 
-A more complex tabular layout can be achieved which auto scales text to fit the specific dimensions provided.
+A more complex tabular layout can be achieved which auto scales text to fit the specific 
+dimensions provided. This produces a ggplot object that will render at the right scale
+for the target width - it doesn't enforce that width though so the ggplot must be 
+rendered to the correct width.
 
 ```{r}
 
-# tableExample %>% as.long_format_table(fontName = "Times New Roman",fontSize = 12) %>% glimpse()
-# tablePlot = tableExample %>% gg_formatted_table(tableWidthInches = 4,font = "Roboto",fontSize = 8)
-# tablePlot %>% gg_save_as(tempfile(),maxWidth = 4)
-# colwidths not being populated in as.long_format_table
+ggrrr::gg_formatted_table(tableExample, tableWidthInches = 4, font = "Roboto", fontSize = 8) %>%
+  ggrrr::gg_save_as(maxWidth=4)
 ```
-
 

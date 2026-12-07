@@ -1,6 +1,6 @@
 Package: ggrrr
 Title: Addressing Annoyances and Irritations
-Version: 0.0.0.9028
+Version: 0.0.1
 Authors@R: 
     person(given = "Robert",
            family = "Challen",
@@ -14,6 +14,7 @@ Encoding: UTF-8
 LazyData: true
 Biarch: false
 Imports: 
+    cli,
     devtools,
     dplyr,
     glue,
@@ -65,8 +66,9 @@ Suggests:
     rmarkdown,
     gt,
     rJava,
-    testthat (>= 3.0.0),
+    testthat (>= 3.1.7),
     Cairo
+Language: en-GB
 Remotes: terminological/pkgtools
 VignetteBuilder: knitr
 URL: https://terminological.github.io/ggrrr/index.html, https://github.com/terminological/ggrrr, https://terminological.github.io/ggrrr/
@@ -76,5 +78,6 @@ SystemRequirements: Google Chrome or other Chromium-based browser.
     chromium: chromium (rpm) or chromium-browser (deb)
 Depends: 
     R (>= 4.4)
-Roxygen: list(markdown = TRUE)
+Roxygen: list(markdown = TRUE, packages = "pkgtools", roclets = c("collate", "pkgtools::pkgtools_rd", "pkgtools::pkgtools_unit", "namespace"))
 Config/roxygen2/version: 8.1.1
+Config/Needs/build: terminological/pkgtools

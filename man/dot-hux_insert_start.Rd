@@ -11,9 +11,9 @@
 
 \item{...}{stuff to insert into cells}
 
-\item{fill}{padding for empty cells.}
+\item{fill}{padding for empty cells. (default \code{`""`})}
 
-\item{colspan}{how far to span first inserted cell?}
+\item{colspan}{how far to span first inserted cell? (default \code{`1`})}
 }
 \value{
 a huxtable with row inserted at start in the same format

@@ -13,9 +13,9 @@
 
 \item{betas}{a vector of gamma distribution betas}
 
-\item{weights}{a vector of weights}
+\item{weights}{a vector of weights (default \code{`1`})}
 
-\item{na.rm}{remove distributions which have NA for shape or rate}
+\item{na.rm}{remove distributions which have NA for shape or rate (default \code{`FALSE`})}
 }
 \value{
 the pdf of the mixture distribution.
@@ -28,6 +28,7 @@ The cumulative density function of a mixture of beta distributions
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 .pmixbeta(q=c(2,20), alphas=c(10,13,14), betas=c(1,1,1), weights=c(2,2,3))
 }\if{html}{\out{</div>}}
 }

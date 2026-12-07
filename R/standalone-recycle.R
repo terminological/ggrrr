@@ -27,7 +27,7 @@
 #'
 #'
 #' @unit
-#' testfn = function(a, b, c) {
+#' testfn = function(a, b, c, ...) {
 #'   n = .recycle(a,b,c)
 #'   return(list(
 #'     a=a, b=b, c=c, n=n

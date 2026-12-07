@@ -9,7 +9,7 @@ hux_to_ggplot(hux, width = 5.9)
 \arguments{
 \item{hux}{the huxtable}
 
-\item{width}{the desired ggplot width}
+\item{width}{the desired ggplot width (default \code{`5.9`})}
 }
 \value{
 a ggplot object of the right width

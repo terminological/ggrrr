@@ -9,9 +9,9 @@ hux_auto_widths(hux, target = "html", including_headers = FALSE)
 \arguments{
 \item{hux}{the huxtable}
 
-\item{target}{the expected output (could be "docx"/"odt", "xlsx") which are the only options that matter}
+\item{target}{the expected output (could be "docx"/"odt", "xlsx") which are the only options that matter (default \code{`"html"`})}
 
-\item{including_headers}{Should we try and fit the header contents as well (TRUE) or let those wrap (FALSE).}
+\item{including_headers}{Should we try and fit the header contents as well (TRUE) or let those wrap (FALSE). (default \code{`FALSE`})}
 }
 \value{
 the huxtable with the width options set.

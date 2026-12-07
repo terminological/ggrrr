@@ -16,15 +16,15 @@
 \arguments{
 \item{htmlFragment}{an HTML fragment}
 
-\item{pdfFile}{the pdf file}
+\item{pdfFile}{the pdf file (default \code{`tempfile(fileext = ".pdf")`})}
 
-\item{css}{a list of valid css style specifications (not urls to stylesheets)}
+\item{css}{a list of valid css style specifications (not urls to stylesheets) (default \code{`list()`})}
 
-\item{chromeBinary}{the chrome browser (or chromium) path}
+\item{chromeBinary}{the chrome browser (or chromium) path (default \code{`getOption("ggrrr.chrome", default = .find_chrome())`})}
 
-\item{maxWidth}{the maximum width of the output in inches}
+\item{maxWidth}{the maximum width of the output in inches (default \code{`NULL`})}
 
-\item{maxHeight}{the maximum height of the output in inches}
+\item{maxHeight}{the maximum height of the output in inches (default \code{`NULL`})}
 }
 \value{
 the pdf path
@@ -38,6 +38,9 @@ Print a HTML fragment using chrome
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
 
+
+testthat::skip_on_cran()
+
 tryCatch(.find_chrome(), error = function(e) testthat::skip())
 
 hux = iris \%>\% huxtable::as_hux() \%>\% huxtable::theme_mondrian(font="Roboto")
@@ -46,11 +49,9 @@ html = hux \%>\% huxtable::to_html()
 testthat::expect_no_error({
   tmp = .print_html_with_chrome(html,maxWidth = 5,maxHeight = std_size$A4$height)
 })
+
 # browseURL(tmp)
-
 # exact binary copy may depend on versions of chrome etc:
-
-
 # The resulting pdf has fonts embedded & is multipage.
 }\if{html}{\out{</div>}}
 }

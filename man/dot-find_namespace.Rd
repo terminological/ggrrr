@@ -7,7 +7,7 @@
 .find_namespace(env = rlang::caller_env())
 }
 \arguments{
-\item{env}{an environment or function.}
+\item{env}{an environment or function. (default \code{`rlang::caller_env()`})}
 }
 \value{
 a namespaced package environment
@@ -22,6 +22,7 @@ environment.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 
 env = .find_namespace(rlang::abort)
 testthat::expect_equal(unname(getNamespaceName(env)), "rlang")

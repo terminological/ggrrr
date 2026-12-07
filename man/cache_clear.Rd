@@ -29,6 +29,6 @@ nothing. called for side effects
 Clear data from the passthrough cache for complex or long running operations
 }
 \examples{
-cache_clear(.prefix="example", .cache=tempdir(), interactive=FALSE)
+cache_clear(.prefix = "example", .cache = tempdir(), interactive = FALSE)
 }
 \concept{cache}

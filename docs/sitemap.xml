@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://terminological.github.io/ggrrr/404.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/AGENTS.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/LICENSE-text.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/LICENSE.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/articles/getting-started.html</loc></url>
@@ -43,6 +44,7 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/dgamma2.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dlnorm2.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dnbinom2.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-as.dist_fns.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-cache_clear.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-cache_delete_stale.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-cache_download.html</loc></url>
@@ -53,6 +55,8 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-delete_fenced_block.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-df_to_list_of_lists.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-embed_fonts.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-empirical.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-escape_regex.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-find_chrome.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-find_namespace.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-get_fn_name.html</loc></url>
@@ -94,6 +98,8 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-hux_tidy.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-if_na.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-if_present.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-inputter.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-interpolate.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-is_document_output.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-is_html_output.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-is_knitting.html</loc></url>
@@ -106,6 +112,7 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-lax_as_function.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-list_of_lists_to_df.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-locate_project.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-make_square.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-memoise.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-optional_fn.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-outputter.html</loc></url>
@@ -114,6 +121,7 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-pmixgamma.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-pmixlnorm.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-pmixnorm.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-predict_lm_1d.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-print_html_with_chrome.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-print_svg_with_chrome.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-qmixbeta.html</loc></url>
@@ -121,12 +129,17 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-qmixlnorm.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-qmixnorm.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-recycle.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-rtrunc.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-search_call_stack.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-singleton.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-sprintf_data.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-sprintf_dp.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-sprintf_quant.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-sprintf_regex.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-substitute_fonts.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-this_script.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-transpose.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/dot-tree.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-unmemoise.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/dot-update_fenced_block.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/drawDetails.watermark.html</loc></url>
@@ -152,6 +165,7 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/gg_simple_table.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/gg_tiny_theme.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/gg_watermark.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/ggrrr-package.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/glyphmap.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/here.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/html_pdf_converter.html</loc></url>
@@ -175,6 +189,8 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/logit_trans.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/map2_struct.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/map_struct.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/max_date.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/min_date.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/non_cran.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/nse-force.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/optional_fn.html</loc></url>
@@ -196,6 +212,7 @@
 <url><loc>https://terminological.github.io/ggrrr/reference/qmixnorm.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/qnbinom2.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/qwedge.html</loc></url>
+<url><loc>https://terminological.github.io/ggrrr/reference/rappdirs_user_cache_dir.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/rbern.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/rbeta2.html</loc></url>
 <url><loc>https://terminological.github.io/ggrrr/reference/rcategorical.html</loc></url>

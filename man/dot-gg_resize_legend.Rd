@@ -9,15 +9,15 @@
 \arguments{
 \item{pointSize}{\itemize{
 \item the ggplot size of lines or points
-}}
+} (default \code{`0.75`})}
 
 \item{textSize}{\itemize{
 \item the size in pts of the text
-}}
+} (default \code{`6`})}
 
 \item{spaceLegend}{\itemize{
 \item degree of spacing between items in the scale (defines overall size)
-}}
+} (default \code{`0.75`})}
 }
 \value{
 a theme

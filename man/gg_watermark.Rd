@@ -10,11 +10,11 @@ gg_watermark(
 )
 }
 \arguments{
-\item{lab}{the watermark label (DRAFT)}
+\item{lab}{the watermark label (DRAFT) (default \code{`"DRAFT"`})}
 
 \item{disable}{\itemize{
 \item global option to disable all watermarks options("ggrrr.disable.watermark"=TRUE)
-}}
+} (default \code{`getOption("ggrrr.disable.watermark", default = FALSE)`})}
 }
 \value{
 a watermark layer

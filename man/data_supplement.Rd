@@ -13,19 +13,19 @@ data_supplement(
 )
 }
 \arguments{
+\item{filename}{the xlsx filename (default \code{`"supplementary-material.xlsx"`})}
+
+\item{out}{an outputter (defaults to a default outputter )}
+
+\item{nameGlue}{What will the tables be named (default \code{`"Supplementary Table {index}"`})}
+
 \item{...}{
-  Named arguments passed on to \code{\link[=.outputter]{.outputter}}\describe{
+  Additional named arguments passed on to \code{\link[=.outputter]{.outputter}}\describe{
     \item{\code{directory}}{the root of the output}
 \item{\code{...}}{not used must be empty}
 \item{\code{datedFile}}{do you want the filename to have the date appended?}
 \item{\code{datedSubdirectory}}{do you want the files to be placed in a dated subdirectory?}
 }}
-
-\item{filename}{the xlsx filename}
-
-\item{out}{an outputter (defaults to a default outputter )}
-
-\item{nameGlue}{What will the tables be named}
 }
 \value{
 a list of 2 functions.

@@ -14,11 +14,11 @@
 \arguments{
 \item{hux}{a huxtable object}
 
-\item{defaultFontSize}{default size of font in points (8)}
+\item{defaultFontSize}{default size of font in points (8) (default \code{`8`})}
 
-\item{defaultFont}{the font family name}
+\item{defaultFont}{the font family name (default \code{`"Roboto"`})}
 
-\item{headerRows}{the number of rows that are headers}
+\item{headerRows}{the number of rows that are headers (default \code{`1`})}
 }
 \value{
 the formatted huxtable.
@@ -31,6 +31,7 @@ The main aim is to get something that works with google docs when you copy and p
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 hux = iris \%>\% .hux_default_layout()
 }\if{html}{\out{</div>}}
 }

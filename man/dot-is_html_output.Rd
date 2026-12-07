@@ -22,8 +22,7 @@ the latter, the two Pandoc formats \code{latex} and \code{beamer} are
 considered LaTeX output). The function \code{is_html_output()} only works for
 R Markdown documents and will test for several Pandoc HTML based output
 formats (by default, these formats are considered as HTML formats:
-\code{c('markdown', 'epub', 'epub2', 'html', 'html4', 'html5', 'revealjs', 's5',
-'slideous', 'slidy', 'gfm')}).
+\code{c('markdown', 'epub', 'epub2', 'html', 'html4', 'html5', 'revealjs', 's5', 'slideous', 'slidy', 'gfm')}).
 }
 \details{
 The function \code{pandoc_to()} returns the Pandoc output format, and
@@ -44,7 +43,7 @@ Pandoc input format in
 }
 \note{
 See available Pandoc formats, in
-  \href{https://pandoc.org/MANUAL.html}{Pandoc's Manual}
+\href{https://pandoc.org/MANUAL.html}{Pandoc's Manual}
 }
 \examples{
 # check for output formats type

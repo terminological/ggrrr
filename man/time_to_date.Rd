@@ -13,9 +13,9 @@ time_to_date(
 \arguments{
 \item{timepoints}{a set of numeric time points}
 
-\item{unit}{the period / unit of the time points, which will be extracted from timepoints if possible}
+\item{unit}{the period / unit of the time points, which will be extracted from timepoints if possible (default \code{`attr(timepoints, "unit")`})}
 
-\item{day_zero}{the zero day of the time series, will be extracted from timepoints if possible}
+\item{day_zero}{the zero day of the time series, will be extracted from timepoints if possible (default \code{`getOption("day_zero", "2019-12-29")`})}
 }
 \value{
 a vector of dates

@@ -4,11 +4,15 @@
 # last-updated: 2026-01-14
 # license: https://unlicense.org
 # imports:
-# - dplyr
-# - purrr
-# - testthat
-# - tidyr
+#   - dplyr
+#   - purrr
+#   - testthat
+#   - tidyr
+#   - magrittr
 # ---
+
+`%>%` = magrittr::`%>%`
+
 
 ## Transposition ----
 

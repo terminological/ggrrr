@@ -61,7 +61,7 @@ as.long_format_table.data.frame = function(
   colWidths = NULL,
   ...
 ) {
-  name = label = NULL # remove global binding note
+  name = label = w = NULL # remove global binding note
 
   tidy = table %>%
     tidyr::as_tibble() %>%
@@ -104,6 +104,14 @@ as.long_format_table.data.frame = function(
       leftPadding = 1,
       rightPadding = 1
     )
+
+  if (is.null(colWidths)) {
+    textWidths = tidy %>%
+      dplyr::mutate(w = systemfonts::string_width(strings = label, family = fontName)) %>%
+      dplyr::summarise(w = max(w), .by = col) %>%
+      pull(w)
+    colWidths = textWidths / sum(textWidths)
+  }
 
   class(tidy) = c("long_format_table", class(tidy))
   attr(tidy, "colWidths") = colWidths

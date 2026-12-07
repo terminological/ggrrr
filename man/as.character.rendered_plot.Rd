@@ -18,3 +18,4 @@ a named vector
 Convert a rendered_plot object to a character
 }
 \concept{output}
+\keyword{internal}

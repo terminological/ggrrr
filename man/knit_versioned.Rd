@@ -12,7 +12,7 @@ knit_versioned(
 )
 }
 \arguments{
-\item{directory}{the root of the output - can be an absolute path or a relative path interpreted as relative to the root of the project.}
+\item{directory}{the root of the output - can be an absolute path or a relative path interpreted as relative to the root of the project. (default \code{`NULL`})}
 
 \item{...}{ignored}
 

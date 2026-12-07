@@ -9,7 +9,7 @@ as_vars(tidyselect, data = NULL)
 \arguments{
 \item{tidyselect}{a tidyselect syntax which will be evaluated in context by looking for a call in the call stack that includes a dataframe as the first argument}
 
-\item{data}{(optional) a specific dataframe with which to evaluate the tidyselect}
+\item{data}{(optional) a specific dataframe with which to evaluate the tidyselect (default \code{`NULL`})}
 }
 \value{
 a list of symbols resulting from the evaluation of the tidyselect in the context of the current call stack (or a provided data frame)

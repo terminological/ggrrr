@@ -11,12 +11,16 @@
 
 \item{params}{the inputs as a list or a dataframe (rather than an enumeration of individual numbers)}
 
-\item{...}{
-  Named arguments passed on to \code{\link[=.sprintf_dp]{.sprintf_dp}}\describe{
-    \item{\code{sep}}{a character to use a decimal point.}
-}}
+\item{na.replace}{a value to replace NA values with. (default \code{`"―"`})}
 
-\item{na.replace}{a value to replace NA values with.}
+\item{...}{
+  Additional named arguments passed on to \code{\link[=.sprintf_dp]{.sprintf_dp}}\describe{
+    \item{\code{sep}}{a character to use a decimal point.}
+\item{\code{...}}{
+  Additional named arguments passed on to \code{\link[base:sprintf]{base::sprintf}}\describe{
+    \item{\code{trim,domain}}{see gettext.}
+}}
+}}
 }
 \value{
 the formatted string
@@ -30,7 +34,10 @@ in between \code{sprintf} and \code{glue::glue_data} in complexity.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 # generate an IQR from data
+# N.B. see `.sprintf_quant()` for a better version of this:
+
 iris \%>\%
   dplyr::group_by(Species) \%>\%
   dplyr::summarise(
@@ -43,12 +50,26 @@ iris \%>\%
 # dataframe, lists or vectors should work. dataframe columns are interpreted
 # in the order they are given.
 
-.sprintf_data("\%1.2f - \%1.2f", tibble::tibble(low = c(1,2,NA,4,5), high = c(5,4,3,2,NA)))
-.sprintf_data("\%1.2f - \%1.2f", tibble::tibble(low = c(1,2,NA,4,5), high = c(5,4,3,2,NA)), sep=",")
-.sprintf_data("\%1.2f - \%1.2f", list(low = 1, high = 5))
-.sprintf_data("\%1.2f - \%1.2f", c(1,5))
-# this is an error because this is the sprintf syntax of enumerated items
-try(.sprintf_data("\%1.2f - \%1.2f", 1, 5))
+testthat::expect_equal(
+  .sprintf_data(
+    "\%1.2f - \%1.2f",
+    tibble::tibble(low = c(1, 2, NA, 4, 5), high = c(5, 4, 3, 2, NA)),
+    sep = ","
+  ),
+  c("1,00 - 5,00", "2,00 - 4,00", "―", "4,00 - 2,00", "―")
+)
+
+testthat::expect_equal(
+  .sprintf_data("\%1.2f - \%1.2f", list(low = 1, high = 5)),
+  "1.00 - 5.00"
+)
+
+testthat::expect_equal(
+  .sprintf_data("\%1.2f - \%1.2f", c(1, 5)),
+  "1.00 - 5.00"
+)
+# this is the sprintf syntax of enumerated items
+testthat::expect_warning(.sprintf_data("\%1.2f - \%1.2f", c(1,2), 5))
 }\if{html}{\out{</div>}}
 }
 

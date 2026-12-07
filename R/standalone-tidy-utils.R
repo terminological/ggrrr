@@ -6,17 +6,21 @@
 # dependencies:
 # - standalone-data-utils.R
 # imports:
-# - dplyr
-# - ggplot2
-# - glue
-# - purrr
-# - rlang
-# - stats
-# - tibble
-# - tidyr
-# - tidyselect
-# - utils
+#   - dplyr
+#   - ggplot2
+#   - glue
+#   - purrr
+#   - rlang
+#   - stats
+#   - tibble
+#   - tidyr
+#   - tidyselect
+#   - utils
+#   - magrittr
 # ---
+
+`%>%` = magrittr::`%>%`
+
 
 ## Summarisation helpers ----
 
@@ -33,11 +37,13 @@
 #'
 #' @examples
 #' library(tidyverse)
-#' bind_rows_with_factors(iris,
-#'  ggplot2::diamonds %>% dplyr::rename(Species = cut)) %>%
-#'  dplyr::pull(Species) %>%
-#'  levels()
-bind_rows_with_factors <- function(...) {
+#' bind_rows_with_factors(
+#'   iris,
+#'   ggplot2::diamonds %>% dplyr::rename(Species = cut)
+#' ) %>%
+#'   dplyr::pull(Species) %>%
+#'   levels()
+bind_rows_with_factors = function(...) {
   name = value = NULL # remove global binding note
 
   # Identify all factors, and all their levels and
@@ -97,11 +103,11 @@ bind_rows_with_factors <- function(...) {
 #' @examples
 #' library(tidyverse)
 #' diamonds %>%
-#'  dplyr::group_by(color,cut) %>%
-#'  summarise_with_totals(
+#'   dplyr::group_by(color, cut) %>%
+#'   summarise_with_totals(
 #'     mpg = sprintf("%1.1f \u00B1 %1.1f", mean(price), stats::sd(price)),
 #'     .total = "Overall"
-#'  )
+#'   )
 summarise_with_totals = function(
   .data,
   ...,
@@ -157,10 +163,12 @@ summarise_with_totals = function(
 #'
 #' @examples
 #' library(tidyverse)
-#' iris %>% dplyr::group_by(Species) %>% intersecting_group_by(
-#'   Sepal.Length > mean(Sepal.Length) ~ "Long",
-#'   Sepal.Width > mean(Sepal.Width) ~ "Wide"
-#' )
+#' iris %>%
+#'   dplyr::group_by(Species) %>%
+#'   intersecting_group_by(
+#'     Sepal.Length > mean(Sepal.Length) ~ "Long",
+#'     Sepal.Width > mean(Sepal.Width) ~ "Wide"
+#'   )
 intersecting_group_by = function(.data, ..., .colname) {
   UseMethod("intersecting_group_by", .data)
 }
@@ -180,7 +188,9 @@ intersecting_group_by.data.frame = function(.data, ..., .colname = "group") {
   dplyr::bind_rows(lapply(dots, function(form) {
     value = rlang::f_rhs(form)
     predicate = rlang::f_lhs(form)
-    .data %>% dplyr::filter(!!predicate) %>% dplyr::mutate(!!.colname := value)
+    .data %>%
+      dplyr::filter(!!predicate) %>%
+      dplyr::mutate(!!.colname := value)
   })) %>%
     dplyr::group_by(!!!grps, !!.colname)
 }
@@ -256,43 +266,53 @@ intersecting_group_by.trackr_df = function(
 #'
 #' @examples
 #' # calculations are scoped only to current row. Hence max(x) == x always:
-#' iris %>% rowwise_mutate(
-#'   widths = Sepal.Width+max(Petal.Width),
-#'   lengths = Sepal.Length+max(Petal.Length),
-#'   tmp = tibble::tibble(a=1, b=2)) %>%
-#' dplyr::glimpse()
+#' iris %>%
+#'   rowwise_mutate(
+#'     widths = Sepal.Width + max(Petal.Width),
+#'     lengths = Sepal.Length + max(Petal.Length),
+#'     tmp = tibble::tibble(a = 1, b = 2)
+#'   ) %>%
+#'   dplyr::glimpse()
 #'
 #' # This is different to standard dplyr behaviour when the additional tibble
 #' # column is considered. standard dplyr rowwise does something unexpected:
-#' iris %>% dplyr::rowwise() %>% dplyr::mutate(
-#'   widths = Sepal.Width+max(Petal.Width),
-#'   lengths = Sepal.Length+max(Petal.Length),
-#'   tmp = tibble::tibble(a=1, b=2)) %>%
-#' dplyr::glimpse()
-#'
-#' withCallingHandlers({
-#'
-#'  # As expressions are not vectorised we can use normal if ... else ... statements
-#'  # and errors can be handled and default values provided.
-#'  iris %>% rowwise_mutate(
-#'     tmp = if (Petal.Width > 2.0) stop("error message: ",Petal.Width) else Petal.Width,
-#'     .onerror = function(e) -Petal.Width
+#' iris %>%
+#'   dplyr::rowwise() %>%
+#'   dplyr::mutate(
+#'     widths = Sepal.Width + max(Petal.Width),
+#'     lengths = Sepal.Length + max(Petal.Length),
+#'     tmp = tibble::tibble(a = 1, b = 2)
 #'   ) %>%
 #'   dplyr::glimpse()
 #'
-#'   # The default values
-#'   # are evaluated in the same context as the original expression, but only are
-#'   # defaults for all the columns so makes most sense when a default value is given
+#' withCallingHandlers(
+#'   {
+#'     # As expressions are not vectorised we can use normal if ... else ... statements
+#'     # and errors can be handled and default values provided.
+#'     iris %>%
+#'       rowwise_mutate(
+#'         tmp = if (Petal.Width > 2.0) stop("error message: ", Petal.Width) else Petal.Width,
+#'         .onerror = function(e) -Petal.Width
+#'       ) %>%
+#'       dplyr::glimpse()
 #'
-#'   iris %>% rowwise_mutate(
-#'     tmp = if (Petal.Width > 2.0) stop("too wide petals: ",Petal.Width) else Petal.Width,
-#'     tmp2 = if (Sepal.Width > 4) stop("too wide sepals: ",Sepal.Width) else Sepal.Width,
-#'     .onerror = function(e) Inf
-#'   ) %>%
-#'   dplyr::glimpse()
+#'     # The default values
+#'     # are evaluated in the same context as the original expression, but only are
+#'     # defaults for all the columns so makes most sense when a default value is given
 #'
-#'
-#' }, warning = function(e) {message(e); invokeRestart("muffleWarning")})
+#'     iris %>%
+#'       rowwise_mutate(
+#'         tmp = if (Petal.Width > 2.0) stop("too wide petals: ", Petal.Width) else Petal.Width,
+#'         tmp2 = if (Sepal.Width > 4) stop("too wide sepals: ", Sepal.Width) else Sepal.Width,
+#'         .onerror = function(e) Inf
+#'       ) %>%
+#'       dplyr::glimpse()
+#'   },
+#'   warning = function(e) {
+#'     message(e)
+#'     invokeRestart("muffleWarning")
+#'   }
+#' )
 rowwise_mutate = function(.data, ..., .onerror = function(e, ...) NA) {
   out = .data
   list = rlang::enexprs(...)
@@ -356,28 +376,36 @@ rowwise_mutate = function(.data, ..., .onerror = function(e, ...) NA) {
 #' @noRd
 #' @examples
 #' # example code
-#' f_m <- function(x) {message("this is a message"); utils::str(x)}
-#' f_w <- function(x) {warning("this is a warning"); utils::str(x)}
-#' f_e <- function() {stop("This is an error")}
+#' f_m = function(x) {
+#'   message("this is a message")
+#'   utils::str(x)
+#' }
+#' f_w = function(x) {
+#'   warning("this is a warning")
+#'   utils::str(x)
+#' }
+#' f_e = function() {
+#'   stop("This is an error")
+#' }
 #'
-#' pure_fm <- purely(f_m)
-#' pure_fw <- purely(f_w)
-#' pure_fe <- purely(f_e)
-purely <- function(.f) {
+#' pure_fm = purely(f_m)
+#' pure_fw = purely(f_w)
+#' pure_fe = purely(f_e)
+purely = function(.f) {
   function(..., .log = "Log start...") {
-    res <- rlang::try_fetch(
+    res = rlang::try_fetch(
       rlang::eval_tidy(.f(...)),
       error = function(err) err,
       warning = function(warn) warn,
       message = function(message) message,
     )
 
-    final_result <- list(
+    final_result = list(
       result = NULL,
       log = NULL
     )
 
-    final_result$result <- if (
+    final_result$result = if (
       any(c("error", "warning", "message") %in% class(res))
     ) {
       NA
@@ -385,7 +413,7 @@ purely <- function(.f) {
       res
     }
 
-    final_result$log <- if (
+    final_result$log = if (
       any(c("error", "warning", "message") %in% class(res))
     ) {
       res$message
@@ -451,11 +479,11 @@ get_value_sets = function(df) {
 #' @return the value of the list item or an error if it does not exist
 #' @export
 #' @concept tidydata
-`$.checked_list` <- function(x, y) {
+`$.checked_list` = function(x, y) {
   if (is.character(y)) {
     ylab = y
   } else {
-    ylab <- deparse(substitute(y))
+    ylab = deparse(substitute(y))
   }
   if (!ylab %in% names(x)) {
     stop("The value `", ylab, "` is not a valid entry") # for ",xlab)

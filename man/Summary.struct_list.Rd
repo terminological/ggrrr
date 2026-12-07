@@ -11,17 +11,16 @@ all, any, sum, prod, min, max, range
 }
 \examples{
 
-sum.test = function(..., na.rm=TRUE) {
+sum.test = function(..., na.rm = TRUE) {
   # must use rlang::list2
   l = rlang::list2(...)
   return(purrr::reduce(l, `+.test`))
 }
 
-map_struct(1:10, ~ struct(a=.x,b=2,c=1:3,.class="test"))
+map_struct(1:10, ~ struct(a = .x, b = 2, c = 1:3, .class = "test"))
 
-min.test = function(..., na.rm=TRUE) {
+min.test = function(..., na.rm = TRUE) {
   l = rlang::list2(...)
-
 }
 
 # class(sum(z$b))

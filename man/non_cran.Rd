@@ -13,7 +13,7 @@ non_cran(name, github, force = FALSE, subdir = "", ...)
 
 \item{force}{will only update a loaded package if TRUE (defaults to FALSE)}
 
-\item{subdir}{if the package is in a subdirectory of the github repo}
+\item{subdir}{if the package is in a subdirectory of the github repo (default \code{`""`})}
 
 \item{...}{passed to devtools::install_github}
 }

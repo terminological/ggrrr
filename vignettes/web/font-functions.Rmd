@@ -38,7 +38,7 @@ and we attempt to make the output portable for use by embedding web fonts into t
 svg outputs. 
 
 ```{r}
-check_font("Helvetica")
+ggrrr::check_font("Helvetica")
 ```
 
 ## Check what fonts are available
@@ -47,10 +47,10 @@ Find out what fonts `ggrrr` can find on this system.
 
 ```{r}
 # list all available fonts
-tmp = fonts_available()
+tmp = ggrrr::fonts_available()
 
 # Check if specific fonts are available. Returns
-fonts_available(c("Roboto","Arial","Helvetica"))
+ggrrr::fonts_available(c("Roboto","Arial","Helvetica"))
 ```
 
 # Download a font from webfont providers
@@ -61,10 +61,10 @@ registers in the `systemfonts` packages. Currently supported are `google` and
 
 ```{r}
 # clears any registered fonts
-reset_fonts()
+ggrrr::reset_fonts()
 
 # if the fonts is named the names are used for the family on this system
-check_font(c("Roboto","Arial","Kings","EB Garamond"))
+ggrrr::check_font(c("Roboto","Arial","Kings","EB Garamond"))
 
 systemfonts::registry_fonts()
 ```
@@ -80,7 +80,7 @@ installed `.ttf` fonts. Your mileage may vary and UTF-8 support will be patchy.
 guaranteed to work. TLDR; don't use the legacy devices.
 
 ```{r}
-check_font(c("Roboto","Arial","Kings","EB Garamond"), .legacy=TRUE)
+ggrrr::check_font(c("Roboto","Arial","Kings","EB Garamond"), .legacy=TRUE)
 ```
 
 # Comparing devices
@@ -90,14 +90,14 @@ graphics devices:
 
 ```{r}
 
-check_font(c("Roboto","Kings","EB Garamond"), .legacy=TRUE)
+ggrrr::check_font(c("Roboto","Kings","EB Garamond"), .legacy=TRUE)
 
 plot = ggplot2::ggplot()+
-ggplot2::theme_void(base_family="Roboto")+
-ggplot2::geom_point()+ggplot2::theme(margins = ggplot2::margin(14,0,14,0))+
-ggplot2::annotate("label",x=0,y=0,label="Kings: Em dash: \u2014 hello world", family="Kings")+
-ggplot2::annotate("text",x=0,y=1,label="Roboto: UTF-8 subscript 2: \u2082", family="Roboto")+
-ggplot2::annotate("text",x=0,y=2,label="EB Garamond: UTF-8 gte: \u2265", family="EB Garamond")
+  ggplot2::theme_void(base_family="Roboto")+
+  ggplot2::geom_point()+ggplot2::theme(margins = ggplot2::margin(14,0,14,0))+
+  ggplot2::annotate("label",x=0,y=0,label="Kings: Em dash: \u2014 hello world", family="Kings")+
+  ggplot2::annotate("text",x=0,y=1,label="Roboto: UTF-8 subscript 2: \u2082", family="Roboto")+
+  ggplot2::annotate("text",x=0,y=2,label="EB Garamond: UTF-8 gte: \u2265", family="EB Garamond")
 
 if (FALSE) {
 

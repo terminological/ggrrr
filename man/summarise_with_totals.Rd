@@ -17,11 +17,11 @@ summarise_with_totals(
 
 \item{...}{the summarisation specification}
 
-\item{.groups}{what to do with the grouping after summarisation (same as dplyr::summarise)}
+\item{.groups}{what to do with the grouping after summarisation (same as dplyr::summarise) (default \code{`NULL`})}
 
-\item{.total}{name of the total row which will be added into a factor list.}
+\item{.total}{name of the total row which will be added into a factor list. (default \code{`"Total"`})}
 
-\item{.total_first}{should the total be before or after the groups}
+\item{.total_first}{should the total be before or after the groups (default \code{`FALSE`})}
 }
 \value{
 a summarised dataframe with the additional totals or group row
@@ -35,10 +35,10 @@ allows for a natural grouped and ungrouped summarisation
 \examples{
 library(tidyverse)
 diamonds \%>\%
- dplyr::group_by(color,cut) \%>\%
- summarise_with_totals(
+  dplyr::group_by(color, cut) \%>\%
+  summarise_with_totals(
     mpg = sprintf("\%1.1f \u00B1 \%1.1f", mean(price), stats::sd(price)),
     .total = "Overall"
- )
+  )
 }
 \concept{tidydata}

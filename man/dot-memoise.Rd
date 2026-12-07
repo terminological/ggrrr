@@ -25,6 +25,7 @@ memoised functions will recalculate the values
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 lmmem = .memoise(stats::lm)
 lmmem2 = .memoise(stats::lm)
 testthat::expect_identical(lmmem, lmmem2)

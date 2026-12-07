@@ -9,9 +9,9 @@
 \arguments{
 \item{...}{Other arguments passed on to \verb{scale_(x|y)_continuous()}}
 
-\item{n}{the number of major breaks}
+\item{n}{the number of major breaks (default \code{`5`})}
 
-\item{sf}{significant figures}
+\item{sf}{significant figures (default \code{`2`})}
 }
 \value{
 a ggplot scale
@@ -24,6 +24,7 @@ A logit y scale
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 tibble::tibble(pvalue = c(0.001, 0.05, 0.1), fold_change = 1:3) \%>\%
  ggplot2::ggplot(ggplot2::aes(fold_change , pvalue)) +
  ggplot2::geom_point() +

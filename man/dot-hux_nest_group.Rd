@@ -9,7 +9,7 @@
 \arguments{
 \item{t}{the huxtable}
 
-\item{col}{the column index you want to nest into the row above}
+\item{col}{the column index you want to nest into the row above (default \code{`1`})}
 }
 \value{
 a narrower huxtable

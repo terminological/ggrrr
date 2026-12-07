@@ -7,7 +7,7 @@
 .gg_set_X_angle(ang = 60)
 }
 \arguments{
-\item{ang}{the angle for the x labels}
+\item{ang}{the angle for the x labels (default \code{`60`})}
 }
 \value{
 a theme

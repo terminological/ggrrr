@@ -1,0 +1,4 @@
+# Paths kept read-only inside the sandbox, one per line, .gitignore-style.
+# $HOME/... lines bind that directory read-only (e.g. a dependency project).
+
+$HOME/R

@@ -2,7 +2,7 @@
 % Please edit documentation in R/standalone-tidy-utils.R
 \name{intersecting_group_by}
 \alias{intersecting_group_by}
-\title{Create a dataframe with groups mathing a range of predicates}
+\title{Create a dataframe with groups matching a range of predicates}
 \usage{
 intersecting_group_by(.data, ..., .colname)
 }
@@ -22,9 +22,11 @@ specified as named predicates (as formulae)
 }
 \examples{
 library(tidyverse)
-iris \%>\% dplyr::group_by(Species) \%>\% intersecting_group_by(
-  Sepal.Length > mean(Sepal.Length) ~ "Long",
-  Sepal.Width > mean(Sepal.Width) ~ "Wide"
-)
+iris \%>\%
+  dplyr::group_by(Species) \%>\%
+  intersecting_group_by(
+    Sepal.Length > mean(Sepal.Length) ~ "Long",
+    Sepal.Width > mean(Sepal.Width) ~ "Wide"
+  )
 }
 \concept{tidydata}

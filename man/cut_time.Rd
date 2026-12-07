@@ -19,13 +19,13 @@ cut_time(
 \item{full_seq}{a full sequence of allowable dates as created by 'full_seq_dates()'.
 Alternatively a vector of dates will some regular periodicity,
 that will be used as an input for 'full_seq_dates()',
-if missing this will be derived from the data itself.}
+if missing this will be derived from the data itself. (default \code{`timepoints`})}
 
-\item{unit}{the unit of the timepoints in terms of "1 week"}
+\item{unit}{the unit of the timepoints in terms of "1 week" (default \code{`attr(timepoints, "unit")`})}
 
-\item{day_zero}{the origin of the timepoints}
+\item{day_zero}{the origin of the timepoints (default \code{`attr(timepoints, "day_zero")`})}
 
-\item{factor}{return the result as an ordered factor with the date ranges as a label. if false this returns a date vector where the date is}
+\item{factor}{return the result as an ordered factor with the date ranges as a label. if false this returns a date vector where the date is (default \code{`FALSE`})}
 
 \item{...}{if full_seq is not give, or a plain vector of dates, other options for 'full_seq_dates()' can be set here. E.g. (\verb{fmt="\%d/\%m/\%Y", period="1 week})}
 }

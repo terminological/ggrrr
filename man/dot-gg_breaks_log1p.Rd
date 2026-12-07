@@ -7,9 +7,9 @@
 .gg_breaks_log1p(n = 5, base = 10)
 }
 \arguments{
-\item{n}{the number of breaks}
+\item{n}{the number of breaks (default \code{`5`})}
 
-\item{base}{the base for the breaks}
+\item{base}{the base for the breaks (default \code{`10`})}
 }
 \value{
 a function for ggplot scale breaks
@@ -22,6 +22,7 @@ A scales breaks generator for log1p scales
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 ggplot2::ggplot(ggplot2::diamonds, ggplot2::aes(x=price))+
   ggplot2::geom_density()+
   ggplot2::scale_x_continuous(trans="log1p", breaks=.gg_breaks_log1p())

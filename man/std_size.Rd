@@ -14,4 +14,3 @@ std_size
 The width and height of images to fit scientific publication standards.
 }
 \concept{output}
-\keyword{datasets}

@@ -13,7 +13,7 @@ rcategorical(n, prob, factor = FALSE)
 normalised to sum to 1}
 
 \item{factor}{if not FALSE then factor levels will either be taken from the
-names of \code{prob} first, or if this is a character vector from this.}
+names of \code{prob} first, or if this is a character vector from this. (default \code{`FALSE`})}
 }
 \value{
 a vector of random class labels of length \code{n}. Labels come from names

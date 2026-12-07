@@ -13,192 +13,195 @@
 )
 }
 \arguments{
-\item{lineSize}{the default line and shape size in ggplot units}
+\item{lineSize}{the default line and shape size in ggplot units (default \code{`0.25`})}
 
-\item{fontSize}{the base font size}
+\item{fontSize}{the base font size (default \code{`8`})}
 
-\item{font}{the default font name.}
+\item{font}{the default font name. (default \code{`"Roboto"`})}
 
-\item{size}{the size of points (the default size aesthetic)}
+\item{size}{the size of points (the default size aesthetic) (default \code{`lineSize * 2`})}
 
 \item{...}{
-  Named arguments passed on to \code{\link[ggplot2:theme]{ggplot2::theme}}\describe{
+  Additional named arguments passed on to \code{\link[ggplot2:theme]{ggplot2::theme}}\describe{
     \item{\code{...}}{additional element specifications not part of base ggplot2. In general,
-these should also be defined in the \verb{element tree} argument. \link[rlang:splice]{Splicing} a list is also supported.}
-\item{\code{line}}{all line elements (\code{\link[ggplot2:element_line]{element_line()}})}
-\item{\code{rect}}{all rectangular elements (\code{\link[ggplot2:element_rect]{element_rect()}})}
-\item{\code{text}}{all text elements (\code{\link[ggplot2:element_text]{element_text()}})}
-\item{\code{title}}{all title elements: plot, axes, legends (\code{\link[ggplot2:element_text]{element_text()}};
-inherits from \code{text})}
-\item{\code{point}}{all point elements (\code{\link[ggplot2:element_point]{element_point()}})}
-\item{\code{polygon}}{all polygon elements (\code{\link[ggplot2:element_polygon]{element_polygon()}})}
-\item{\code{geom}}{defaults for geoms (\code{\link[ggplot2:element_geom]{element_geom()}})}
-\item{\code{spacing}}{all spacings (\code{\link[grid:unit]{unit()}})}
-\item{\code{margins}}{all margins (\code{\link[ggplot2:margin]{margin()}})}
+these should also be defined in the element tree argument. Splicing a list is also supported.}
+\item{\code{line}}{all line elements (element_line())}
+\item{\code{rect}}{all rectangular elements (element_rect())}
+\item{\code{text}}{all text elements (element_text())}
+\item{\code{title}}{all title elements: plot, axes, legends (element_text();
+inherits from text)}
+\item{\code{point}}{all point elements (element_point())}
+\item{\code{polygon}}{all polygon elements (element_polygon())}
+\item{\code{geom}}{defaults for geoms (element_geom())}
+\item{\code{spacing}}{all spacings (unit())}
+\item{\code{margins}}{all margins (margin())}
 \item{\code{aspect.ratio}}{aspect ratio of the panel}
-\item{\code{axis.title,axis.title.x,axis.title.y,axis.title.x.top,axis.title.x.bottom,axis.title.y.left,axis.title.y.right}}{labels of axes (\code{\link[ggplot2:element_text]{element_text()}}). Specify all axes' labels (\code{axis.title}),
-labels by plane (using \code{axis.title.x} or \code{axis.title.y}), or individually
-for each axis (using \code{axis.title.x.bottom}, \code{axis.title.x.top},
-\code{axis.title.y.left}, \code{axis.title.y.right}). \verb{axis.title.*.*} inherits from
-\verb{axis.title.*} which inherits from \code{axis.title}, which in turn inherits
-from \code{text}}
-\item{\code{axis.text,axis.text.x,axis.text.y,axis.text.x.top,axis.text.x.bottom,axis.text.y.left,axis.text.y.right,axis.text.theta,axis.text.r}}{tick labels along axes (\code{\link[ggplot2:element_text]{element_text()}}). Specify all axis tick labels (\code{axis.text}),
-tick labels by plane (using \code{axis.text.x} or \code{axis.text.y}), or individually
-for each axis (using \code{axis.text.x.bottom}, \code{axis.text.x.top},
-\code{axis.text.y.left}, \code{axis.text.y.right}). \verb{axis.text.*.*} inherits from
-\verb{axis.text.*} which inherits from \code{axis.text}, which in turn inherits
-from \code{text}}
-\item{\code{axis.ticks,axis.ticks.x,axis.ticks.x.top,axis.ticks.x.bottom,axis.ticks.y,axis.ticks.y.left,axis.ticks.y.right,axis.ticks.theta,axis.ticks.r}}{tick marks along axes (\code{\link[ggplot2:element_line]{element_line()}}). Specify all tick marks (\code{axis.ticks}),
-ticks by plane (using \code{axis.ticks.x} or \code{axis.ticks.y}), or individually
-for each axis (using \code{axis.ticks.x.bottom}, \code{axis.ticks.x.top},
-\code{axis.ticks.y.left}, \code{axis.ticks.y.right}). \verb{axis.ticks.*.*} inherits from
-\verb{axis.ticks.*} which inherits from \code{axis.ticks}, which in turn inherits
-from \code{line}}
-\item{\code{axis.minor.ticks.x.top,axis.minor.ticks.x.bottom,axis.minor.ticks.y.left,axis.minor.ticks.y.right,axis.minor.ticks.theta,axis.minor.ticks.r}}{minor tick marks along axes (\code{\link[ggplot2:element_line]{element_line()}}). \verb{axis.minor.ticks.*.*}
-inherit from the corresponding major ticks \verb{axis.ticks.*.*}.}
-\item{\code{axis.ticks.length,axis.ticks.length.x,axis.ticks.length.x.top,axis.ticks.length.x.bottom,axis.ticks.length.y,axis.ticks.length.y.left,axis.ticks.length.y.right,axis.ticks.length.theta,axis.ticks.length.r}}{length of tick marks (\code{unit}). \code{axis.ticks.length} inherits from \code{spacing}.}
-\item{\code{axis.minor.ticks.length,axis.minor.ticks.length.x,axis.minor.ticks.length.x.top,axis.minor.ticks.length.x.bottom,axis.minor.ticks.length.y,axis.minor.ticks.length.y.left,axis.minor.ticks.length.y.right,axis.minor.ticks.length.theta,axis.minor.ticks.length.r}}{length of minor tick marks (\code{unit}), or relative to \code{axis.ticks.length} when provided with \code{rel()}.}
-\item{\code{axis.line,axis.line.x,axis.line.x.top,axis.line.x.bottom,axis.line.y,axis.line.y.left,axis.line.y.right,axis.line.theta,axis.line.r}}{lines along axes (\code{\link[ggplot2:element_line]{element_line()}}). Specify lines along all axes (\code{axis.line}),
-lines for each plane (using \code{axis.line.x} or \code{axis.line.y}), or individually
-for each axis (using \code{axis.line.x.bottom}, \code{axis.line.x.top},
-\code{axis.line.y.left}, \code{axis.line.y.right}). \verb{axis.line.*.*} inherits from
-\verb{axis.line.*} which inherits from \code{axis.line}, which in turn inherits
-from \code{line}}
-\item{\code{legend.background}}{background of legend (\code{\link[ggplot2:element_rect]{element_rect()}}; inherits
-from \code{rect})}
-\item{\code{legend.margin}}{the margin around each legend (\code{\link[ggplot2:margin]{margin()}}); inherits
-from \code{margins}.}
-\item{\code{legend.spacing,legend.spacing.x,legend.spacing.y}}{the spacing between legends (\code{unit}). \code{legend.spacing.x} & \code{legend.spacing.y}
-inherit from \code{legend.spacing} or can be specified separately.
-\code{legend.spacing} inherits from \code{spacing}.}
-\item{\code{legend.key}}{background underneath legend keys (\code{\link[ggplot2:element_rect]{element_rect()}};
-inherits from \code{rect})}
-\item{\code{legend.key.size,legend.key.height,legend.key.width}}{size of legend keys (\code{unit}); key background height & width inherit from
-\code{legend.key.size} or can be specified separately. In turn \code{legend.key.size}
-inherits from \code{spacing}.}
+\item{\code{axis.title,axis.title.x,axis.title.y,axis.title.x.top,axis.title.x.bottom,axis.title.y.left,axis.title.y.right}}{labels of axes (element_text()). Specify all axes' labels (axis.title),
+labels by plane (using axis.title.x or axis.title.y), or individually
+for each axis (using axis.title.x.bottom, axis.title.x.top,
+axis.title.y.left, axis.title.y.right). axis.title.*.* inherits from
+axis.title.* which inherits from axis.title, which in turn inherits
+from text}
+\item{\code{axis.text,axis.text.x,axis.text.y,axis.text.x.top,axis.text.x.bottom,axis.text.y.left,axis.text.y.right,axis.text.theta,axis.text.r}}{tick labels along axes (element_text()). Specify all axis tick labels (axis.text),
+tick labels by plane (using axis.text.x or axis.text.y), or individually
+for each axis (using axis.text.x.bottom, axis.text.x.top,
+axis.text.y.left, axis.text.y.right). axis.text.*.* inherits from
+axis.text.* which inherits from axis.text, which in turn inherits
+from text}
+\item{\code{axis.ticks,axis.ticks.x,axis.ticks.x.top,axis.ticks.x.bottom,axis.ticks.y,axis.ticks.y.left,axis.ticks.y.right,axis.ticks.theta,axis.ticks.r}}{tick marks along axes (element_line()). Specify all tick marks (axis.ticks),
+ticks by plane (using axis.ticks.x or axis.ticks.y), or individually
+for each axis (using axis.ticks.x.bottom, axis.ticks.x.top,
+axis.ticks.y.left, axis.ticks.y.right). axis.ticks.*.* inherits from
+axis.ticks.* which inherits from axis.ticks, which in turn inherits
+from line}
+\item{\code{axis.minor.ticks.x.top,axis.minor.ticks.x.bottom,axis.minor.ticks.y.left,axis.minor.ticks.y.right,axis.minor.ticks.theta,axis.minor.ticks.r}}{minor tick marks along axes (element_line()). axis.minor.ticks.*.*
+inherit from the corresponding major ticks axis.ticks.*.*.}
+\item{\code{axis.ticks.length,axis.ticks.length.x,axis.ticks.length.x.top,axis.ticks.length.x.bottom,axis.ticks.length.y,axis.ticks.length.y.left,axis.ticks.length.y.right,axis.ticks.length.theta,axis.ticks.length.r}}{length of tick marks (unit). axis.ticks.length inherits from spacing.}
+\item{\code{axis.minor.ticks.length,axis.minor.ticks.length.x,axis.minor.ticks.length.x.top,axis.minor.ticks.length.x.bottom,axis.minor.ticks.length.y,axis.minor.ticks.length.y.left,axis.minor.ticks.length.y.right,axis.minor.ticks.length.theta,axis.minor.ticks.length.r}}{length of minor tick marks (unit), or relative to axis.ticks.length when provided with rel().}
+\item{\code{axis.line,axis.line.x,axis.line.x.top,axis.line.x.bottom,axis.line.y,axis.line.y.left,axis.line.y.right,axis.line.theta,axis.line.r}}{lines along axes (element_line()). Specify lines along all axes (axis.line),
+lines for each plane (using axis.line.x or axis.line.y), or individually
+for each axis (using axis.line.x.bottom, axis.line.x.top,
+axis.line.y.left, axis.line.y.right). axis.line.*.* inherits from
+axis.line.* which inherits from axis.line, which in turn inherits
+from line}
+\item{\code{legend.background}}{background of legend (element_rect(); inherits
+from rect)}
+\item{\code{legend.margin}}{the margin around each legend (margin()); inherits
+from margins.}
+\item{\code{legend.spacing,legend.spacing.x,legend.spacing.y}}{the spacing between legends (unit). legend.spacing.x & legend.spacing.y
+inherit from legend.spacing or can be specified separately.
+legend.spacing inherits from spacing.}
+\item{\code{legend.key}}{background underneath legend keys (element_rect();
+inherits from rect)}
+\item{\code{legend.key.size,legend.key.height,legend.key.width}}{size of legend keys (unit); key background height & width inherit from
+legend.key.size or can be specified separately. In turn legend.key.size
+inherits from spacing.}
 \item{\code{legend.key.spacing,legend.key.spacing.x,legend.key.spacing.y}}{spacing
-between legend keys given as a \code{unit}. Spacing in the horizontal (x) and
-vertical (y) direction inherit from \code{legend.key.spacing} or can be
-specified separately. \code{legend.key.spacing} inherits from \code{spacing}.}
+between legend keys given as a unit. Spacing in the horizontal (x) and
+vertical (y) direction inherit from legend.key.spacing or can be
+specified separately. legend.key.spacing inherits from spacing.}
 \item{\code{legend.key.justification}}{Justification for positioning legend keys
-when more space is available than needed for display. The default, \code{NULL},
-stretches keys into the available space. Can be a location like \code{"center"}
-or \code{"top"}, or a two-element numeric vector.}
-\item{\code{legend.frame}}{frame drawn around the bar (\code{\link[ggplot2:element_rect]{element_rect()}}).}
-\item{\code{legend.ticks}}{tick marks shown along bars or axes (\code{\link[ggplot2:element_line]{element_line()}})}
+when more space is available than needed for display. The default, NULL,
+stretches keys into the available space. Can be a location like "center"
+or "top", or a two-element numeric vector.}
+\item{\code{legend.frame}}{frame drawn around the bar (element_rect()).}
+\item{\code{legend.ticks}}{tick marks shown along bars or axes (element_line())}
 \item{\code{legend.ticks.length}}{length of tick marks in legend
-(\code{\link[grid:unit]{unit()}}); inherits from \code{legend.key.size}.}
-\item{\code{legend.axis.line}}{lines along axes in legends (\code{\link[ggplot2:element_line]{element_line()}})}
-\item{\code{legend.text}}{legend item labels (\code{\link[ggplot2:element_text]{element_text()}}; inherits from
-\code{text})}
+(unit()); inherits from legend.key.size.}
+\item{\code{legend.axis.line}}{lines along axes in legends (element_line())}
+\item{\code{legend.text}}{legend item labels (element_text(); inherits from
+text)}
 \item{\code{legend.text.position}}{placement of legend text relative to legend keys
 or bars ("top", "right", "bottom" or "left"). The legend text placement
 might be incompatible with the legend's direction for some guides.}
-\item{\code{legend.title}}{title of legend (\code{\link[ggplot2:element_text]{element_text()}}; inherits from
-\code{title})}
+\item{\code{legend.title}}{title of legend (element_text(); inherits from
+title)}
 \item{\code{legend.title.position}}{placement of legend title relative to the main
 legend ("top", "right", "bottom" or "left").}
 \item{\code{legend.position}}{the default position of legends ("none", "left",
 "right", "bottom", "top", "inside")}
 \item{\code{legend.position.inside}}{A numeric vector of length two setting the
-placement of legends that have the \code{"inside"} position.}
+placement of legends that have the "inside" position.}
 \item{\code{legend.direction}}{layout of items in legends ("horizontal" or
 "vertical")}
 \item{\code{legend.byrow}}{whether the legend-matrix is filled by columns
-(\code{FALSE}, the default) or by rows (\code{TRUE}).}
+(FALSE, the default) or by rows (TRUE).}
 \item{\code{legend.justification}}{anchor point for positioning legend inside plot
 ("center" or two-element numeric vector) or the justification according to
 the plot area when positioned outside the plot}
-\item{\code{legend.justification.top,legend.justification.bottom,legend.justification.left,legend.justification.right,legend.justification.inside}}{Same as \code{legend.justification} but specified per \code{legend.position} option.}
+\item{\code{legend.justification.top,legend.justification.bottom,legend.justification.left,legend.justification.right,legend.justification.inside}}{Same as legend.justification but specified per legend.position option.}
 \item{\code{legend.location}}{Relative placement of legends outside the plot as a
-string. Can be \code{"panel"} (default) to align legends to the panels or
-\code{"plot"} to align legends to the plot as a whole.}
+string. Can be "panel" (default) to align legends to the panels or
+"plot" to align legends to the plot as a whole.}
 \item{\code{legend.box}}{arrangement of multiple legends ("horizontal" or
 "vertical")}
 \item{\code{legend.box.just}}{justification of each legend within the overall
 bounding box, when there are multiple legends ("top", "bottom", "left",
 "right", "center" or "centre")}
 \item{\code{legend.box.margin}}{margins around the full legend area, as specified
-using \code{\link[ggplot2:margin]{margin()}}; inherits from \code{margins}.}
-\item{\code{legend.box.background}}{background of legend area (\code{\link[ggplot2:element_rect]{element_rect()}};
-inherits from \code{rect})}
+using margin(); inherits from margins.}
+\item{\code{legend.box.background}}{background of legend area (element_rect();
+inherits from rect)}
 \item{\code{legend.box.spacing}}{The spacing between the plotting area and the
-legend box (\code{unit}); inherits from \code{spacing}.}
+legend box (unit); inherits from spacing.}
 \item{\code{panel.background}}{background of plotting area, drawn underneath plot
-(\code{\link[ggplot2:element_rect]{element_rect()}}; inherits from \code{rect})}
+(element_rect(); inherits from rect)}
 \item{\code{panel.border}}{border around plotting area, drawn on top of plot so that
 it covers tick marks and grid lines. This should be used with
-\code{fill = NA}
-(\code{\link[ggplot2:element_rect]{element_rect()}}; inherits from \code{rect})}
+fill = NA
+(element_rect(); inherits from rect)}
 \item{\code{panel.spacing,panel.spacing.x,panel.spacing.y}}{spacing between facet
-panels (\code{unit}). \code{panel.spacing.x} & \code{panel.spacing.y} inherit from \code{panel.spacing}
-or can be specified separately. \code{panel.spacing} inherits from \code{spacing}.}
-\item{\code{panel.grid,panel.grid.major,panel.grid.minor,panel.grid.major.x,panel.grid.major.y,panel.grid.minor.x,panel.grid.minor.y}}{grid lines (\code{\link[ggplot2:element_line]{element_line()}}). Specify major grid lines,
-or minor grid lines separately (using \code{panel.grid.major} or \code{panel.grid.minor})
-or individually for each axis (using \code{panel.grid.major.x}, \code{panel.grid.minor.x},
-\code{panel.grid.major.y}, \code{panel.grid.minor.y}).  Y axis grid lines are horizontal
-and x axis grid lines are vertical. \verb{panel.grid.*.*} inherits from
-\verb{panel.grid.*} which inherits from \code{panel.grid}, which in turn inherits
-from \code{line}}
+panels (unit). panel.spacing.x & panel.spacing.y inherit from panel.spacing
+or can be specified separately. panel.spacing inherits from spacing.}
+\item{\code{panel.grid,panel.grid.major,panel.grid.minor,panel.grid.major.x,panel.grid.major.y,panel.grid.minor.x,panel.grid.minor.y}}{grid lines (element_line()). Specify major grid lines,
+or minor grid lines separately (using panel.grid.major or panel.grid.minor)
+or individually for each axis (using panel.grid.major.x, panel.grid.minor.x,
+panel.grid.major.y, panel.grid.minor.y).  Y axis grid lines are horizontal
+and x axis grid lines are vertical. panel.grid.*.* inherits from
+panel.grid.* which inherits from panel.grid, which in turn inherits
+from line}
 \item{\code{panel.ontop}}{option to place the panel (background, gridlines) over
-the data layers (\code{logical}). Usually used with a transparent or blank
-\code{panel.background}.}
-\item{\code{panel.widths,panel.heights}}{Sizes for panels (\code{units}). Can be a
+the data layers (logical). Usually used with a transparent or blank
+panel.background.}
+\item{\code{panel.widths,panel.heights}}{Sizes for panels (units). Can be a
 single unit to set the total size for the panel area, or a unit vector to
-set the size of individual panels.}
-\item{\code{plot.background}}{background of the entire plot (\code{\link[ggplot2:element_rect]{element_rect()}};
-inherits from \code{rect})}
-\item{\code{plot.title}}{plot title (text appearance) (\code{\link[ggplot2:element_text]{element_text()}}; inherits
-from \code{title}) left-aligned by default}
+set the size of individual panels. Using this setting overrides the
+aspect ratio set by the theme, coord or facets. An exception is made when
+the plot has a single panel and exactly one of the width or height is
+set, in which case an attempt is made to preserve the aspect ratio.}
+\item{\code{plot.background}}{background of the entire plot (element_rect();
+inherits from rect)}
+\item{\code{plot.title}}{plot title (text appearance) (element_text(); inherits
+from title) left-aligned by default}
 \item{\code{plot.title.position,plot.caption.position}}{Alignment of the plot title/subtitle
-and caption.  The setting for \code{plot.title.position} applies to both
+and caption.  The setting for plot.title.position applies to both
 the title and the subtitle. A value of "panel" (the default) means that
 titles and/or caption are aligned to the plot panels. A value of "plot" means
 that titles and/or caption are aligned to the entire plot (minus any space
 for margins and plot tag).}
-\item{\code{plot.subtitle}}{plot subtitle (text appearance) (\code{\link[ggplot2:element_text]{element_text()}};
-inherits from \code{title}) left-aligned by default}
+\item{\code{plot.subtitle}}{plot subtitle (text appearance) (element_text();
+inherits from title) left-aligned by default}
 \item{\code{plot.caption}}{caption below the plot (text appearance)
-(\code{\link[ggplot2:element_text]{element_text()}}; inherits from \code{title}) right-aligned by default}
+(element_text(); inherits from title) right-aligned by default}
 \item{\code{plot.tag}}{upper-left label to identify a plot (text appearance)
-(\code{\link[ggplot2:element_text]{element_text()}}; inherits from \code{title}) left-aligned by default}
+(element_text(); inherits from title) left-aligned by default}
 \item{\code{plot.tag.position}}{The position of the tag as a string ("topleft",
 "top", "topright", "left", "right", "bottomleft", "bottom", "bottomright")
 or a coordinate. If a coordinate, can be a numeric vector of length 2 to
 set the x,y-coordinate relative to the whole plot. The coordinate option
-is unavailable for \code{plot.tag.location = "margin"}.}
+is unavailable for plot.tag.location = "margin".}
 \item{\code{plot.tag.location}}{The placement of the tag as a string, one of
-\code{"panel"}, \code{"plot"} or \code{"margin"}. Respectively, these will place the tag
+"panel", "plot" or "margin". Respectively, these will place the tag
 inside the panel space, anywhere in the plot as a whole, or in the margin
 around the panel space.}
-\item{\code{plot.margin}}{margin around entire plot (\code{unit} with the sizes of
-the top, right, bottom, and left margins); inherits from \code{margin}.}
-\item{\code{strip.background,strip.background.x,strip.background.y}}{background of facet labels (\code{\link[ggplot2:element_rect]{element_rect()}};
-inherits from \code{rect}). Horizontal facet background (\code{strip.background.x})
-& vertical facet background (\code{strip.background.y}) inherit from
-\code{strip.background} or can be specified separately}
+\item{\code{plot.margin}}{margin around entire plot (unit with the sizes of
+the top, right, bottom, and left margins); inherits from margin.}
+\item{\code{strip.background,strip.background.x,strip.background.y}}{background of facet labels (element_rect();
+inherits from rect). Horizontal facet background (strip.background.x)
+& vertical facet background (strip.background.y) inherit from
+strip.background or can be specified separately}
 \item{\code{strip.clip}}{should strip background edges and strip labels be clipped
-to the extend of the strip background? Options are \code{"on"} to clip, \code{"off"}
-to disable clipping or \code{"inherit"} (default) to take the clipping setting
+to the extend of the strip background? Options are "on" to clip, "off"
+to disable clipping or "inherit" (default) to take the clipping setting
 from the parent viewport.}
 \item{\code{strip.placement}}{placement of strip with respect to axes,
 either "inside" or "outside". Only important when axes and strips are
 on the same side of the plot.}
-\item{\code{strip.text,strip.text.x,strip.text.y,strip.text.x.top,strip.text.x.bottom,strip.text.y.left,strip.text.y.right}}{facet labels (\code{\link[ggplot2:element_text]{element_text()}}; inherits from  \code{text}). Horizontal facet labels (\code{strip.text.x}) & vertical
-facet labels (\code{strip.text.y}) inherit from \code{strip.text} or can be specified
+\item{\code{strip.text,strip.text.x,strip.text.y,strip.text.x.top,strip.text.x.bottom,strip.text.y.left,strip.text.y.right}}{facet labels (element_text(); inherits from  text). Horizontal facet labels (strip.text.x) & vertical
+facet labels (strip.text.y) inherit from strip.text or can be specified
 separately. Facet strips have dedicated position-dependent theme elements
-(\code{strip.text.x.top}, \code{strip.text.x.bottom}, \code{strip.text.y.left}, \code{strip.text.y.right})
-that inherit from \code{strip.text.x} and \code{strip.text.y}, respectively.
+(strip.text.x.top, strip.text.x.bottom, strip.text.y.left, strip.text.y.right)
+that inherit from strip.text.x and strip.text.y, respectively.
 As a consequence, some theme stylings need to be applied to
 the position-dependent elements rather than to the parent elements}
 \item{\code{strip.switch.pad.grid,strip.switch.pad.wrap}}{space between strips and
-axes when strips are switched (\code{unit}); inherits from \code{spacing}.}
-\item{\code{complete}}{set this to \code{TRUE} if this is a complete theme, such as
-the one returned by \code{\link[ggplot2:theme_grey]{theme_grey()}}. Complete themes behave
+axes when strips are switched (unit); inherits from spacing.}
+\item{\code{complete}}{set this to TRUE if this is a complete theme, such as
+the one returned by theme_grey(). Complete themes behave
 differently when added to a ggplot object. Also, when setting
-\code{complete = TRUE} all elements will be set to inherit from blank
+complete = TRUE all elements will be set to inherit from blank
 elements.}
-\item{\code{validate}}{\code{TRUE} to run \code{check_element()}, \code{FALSE} to bypass checks.}
+\item{\code{validate}}{TRUE to run check_element(), FALSE to bypass checks.}
 }}
 }
 \value{

@@ -11,7 +11,7 @@
 
 \item{.min}{the minimum length of the results (defaults to 1)}
 
-\item{.env}{the environment to recycle within.}
+\item{.env}{the environment to recycle within. (default \code{`rlang::caller_env()`})}
 }
 \value{
 the length of the longest variable
@@ -31,14 +31,15 @@ NULL values are not recycled, missing values are ignored.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
-testfn = function(a, b, c) {
+
+testfn = function(a, b, c, ...) {
   n = .recycle(a,b,c)
   return(list(
     a=a, b=b, c=c, n=n
   ))
 }
 
-tmp = testfn(a=c(1,2,3), b="needs recycling", c=NULL)
+tmp = testfn(a=c(1,2,3), b="needs recycling", c=NULL, d="additional")
 
 testthat::expect_equal(tmp$n, 3)
 testthat::expect_null(tmp$c)
@@ -47,12 +48,22 @@ testthat::expect_equal(length(tmp$a), length(tmp$b))
 # no parameter
 testthat::expect_error(testfn(a=c(1,2,3), c=NULL))
 
-
 tmp = testfn(a=character(), b=integer(), c=NULL)
-testthat::expect_equal(tmp$n,0)
+
+testthat::expect_equal(tmp$n, 0)
 
 # inconsistent to have a zero length and a non zero length
 testthat::expect_error(testfn(a=c("a","b"), b=integer(), c=NULL))
+
+# This is currently unsupported
+#testfn = function(a, b, c, ...) {
+# n = .recycle(a,b,c, ...)
+# return(list(
+#   a=a, b=b, c=c, n=n, ...
+# ))
+#}
+#
+#tmp = testfn(a=c(1,2,3), b="needs recycling", c=NULL, d="additional")
 
 }\if{html}{\out{</div>}}
 }

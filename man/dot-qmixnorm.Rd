@@ -21,11 +21,11 @@
 
 \item{sds}{a vector of normal distribution sds}
 
-\item{weights}{a vector of weights}
+\item{weights}{a vector of weights (default \code{`1`})}
 
-\item{na.rm}{remove distributions with NA values for mean or sd}
+\item{na.rm}{remove distributions with NA values for mean or sd (default \code{`FALSE`})}
 
-\item{method}{one of \code{exact} (solve with uniroot), \code{samples} (random resampling), \code{moments} (Cornish Fisher approximation)}
+\item{method}{one of \code{exact} (solve with uniroot), \code{samples} (random resampling), \code{moments} (Cornish Fisher approximation) (default \code{`c("exact", "samples", "moments")`})}
 
 \item{...}{passed on to internal function, \code{samples=TRUE} to force random sampling}
 }
@@ -40,6 +40,7 @@ A quantile function for a mixture of normal distributions
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 .qmixnorm(p=c(0.025,0.5,0.975), means=c(10,13,14), sds=c(1,1,2))
 }\if{html}{\out{</div>}}
 }

@@ -59,9 +59,9 @@
 #'
 #' # from samples:
 #' withr::with_seed(123,{
-#'  e2 = .empirical(rnorm(10000),knots = 20)
-#'  testthat::expect_equal(e2$p(-5:5), pnorm(-5:5), tolerance=0.01)
-#'  testthat::expect_equal(e2$q(seq(0,1,0.1)), qnorm(seq(0,1,0.1)), tolerance=0.025)
+#'  e2 = .empirical(stats::rnorm(10000),knots = 20)
+#'  testthat::expect_equal(e2$p(-5:5), stats::pnorm(-5:5), tolerance=0.01)
+#'  testthat::expect_equal(e2$q(seq(0,1,0.1)), stats::qnorm(seq(0,1,0.1)), tolerance=0.025)
 #' })
 #'
 #' p2 = seq(0,1,0.1)
@@ -70,14 +70,14 @@
 #' # quantiles:
 #' p = c(0.025,0.05,0.10,0.25,0.5,0.75,0.9,0.95,0.975)
 #' q = stats::qgamma(p, shape=2)
-#' gemp = .empirical(q,p,trans_fn = ~ pgamma(.x,2), inv_fn = ~ qgamma(.x,2), link_cdf= TRUE)
+#' gemp = .empirical(q,p,trans_fn = ~ stats::pgamma(.x,2), inv_fn = ~ stats::qgamma(.x,2), link_cdf= TRUE)
 #' withr::with_seed(123, {
 #'   testthat::expect_equal(mean(gemp$r(100000)),2, tolerance=0.01)
-#'   testthat::expect_equal(sd(gemp$r(100000)), sqrt(2), tolerance=0.01)
+#'   testthat::expect_equal(stats::sd(gemp$r(100000)), sqrt(2), tolerance=0.01)
 #' })
 #'
 #' # With perfect input can recover the underlying distribution including tails:
-#' tmp = .empirical(x=seq(0.01,0.99,0.01),trans_fn = ~ punif(.x,0,1), inv_fn = ~ qunif(.x,0,1),link_cdf = TRUE, knots = 100)
+#' tmp = .empirical(x=seq(0.01,0.99,0.01),trans_fn = ~ stats::punif(.x,0,1), inv_fn = ~ stats::qunif(.x,0,1),link_cdf = TRUE, knots = 100)
 #' testthat::expect_equal(
 #'   tmp$q(c(0.01, 0.1, 0.25, 0.75, 0.9, 0.99)),
 #'   c(0.01, 0.1, 0.25, 0.75, 0.9, 0.99)
@@ -96,7 +96,7 @@
   weights = rep(1, length(x))
 ) {
   # fast
-  .logit = qlogis
+  .logit = stats::qlogis
 
   # slow (but faster that plogis)
   .expit = function(x) {
@@ -148,8 +148,8 @@
       # x2_eps = trans_fn(.expit(y2_eps))
     } else {
       x2_eps = .predict_lm_1d(
-        head(x2, predict_with),
-        head(y2, predict_with),
+        utils::head(x2, predict_with),
+        utils::head(y2, predict_with),
         y2_eps
       )
     }
@@ -166,8 +166,8 @@
       # x2_eps = trans_fn(.expit(y2_eps))
     } else {
       x2_eps = .predict_lm_1d(
-        tail(x2, predict_with),
-        tail(y2, predict_with),
+        utils::tail(x2, predict_with),
+        utils::tail(y2, predict_with),
         y2_eps
       )
     }
@@ -217,7 +217,7 @@
             # prevent sampler from giving infinite values outside of tail_p limits:
             yleft = min(y2),
             yright = max(y2)
-          )(.logit(runif(n))))
+          )(.logit(stats::runif(n))))
         }
       ),
       class = c("dist_fns", "list")
@@ -240,8 +240,8 @@
   dots = rlang::list2(...)
   rawfns = lapply(c("p", "q", "r"), function(type) {
     if (is.character(distr)) {
-      distname <- distr
-      distname <- paste(type, distname, sep = "")
+      distname = distr
+      distname = paste(type, distname, sep = "")
       pkg = rlang::caller_env()
     } else {
       if (!is.function(eval(distr))) {
@@ -356,7 +356,9 @@ format.dist_fns = function(x, ..., digits = 3) {
   x = matrix(c(rep(1, length(x)), x), ncol = 2)
   y = matrix(y, ncol = 1)
   beta = solve(t(x) %*% x) %*% t(x) %*% y
-  fn = function(x2) return(beta[1, 1] + beta[2, 1] * x2)
+  fn = function(x2) {
+    return(beta[1, 1] + beta[2, 1] * x2)
+  }
   if (is.null(new_x)) {
     return(fn)
   }

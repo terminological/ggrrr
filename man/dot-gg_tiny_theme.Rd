@@ -7,9 +7,9 @@
 .gg_tiny_theme(baseSize = 8, font = "Roboto")
 }
 \arguments{
-\item{baseSize}{the size of the base font.}
+\item{baseSize}{the size of the base font. (default \code{`8`})}
 
-\item{font}{the font family name}
+\item{font}{the font family name (default \code{`"Roboto"`})}
 }
 \value{
 a ggplot theme
@@ -22,6 +22,7 @@ A ggplot theme with minimal fluff and with the defaults set small.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 ggplot2::ggplot(ggplot2::diamonds,
   ggplot2::aes(x=carat,y=price,color=color))+
   ggplot2::geom_point()+

@@ -4,15 +4,18 @@
 # last-updated: 2026-12-02
 # license: https://unlicense.org
 # imports:
-# - fs
-# - magrittr
-# - rlang
-# - stringr
-# - testthat
-# - utils
+#   - fs
+#   - magrittr
+#   - rlang
+#   - stringr
+#   - testthat
+#   - utils
 # suggests:
-# - rstudioapi
+#   - rstudioapi
+#   - knitr
 # ---
+
+`%>%` = magrittr::`%>%`
 
 # Project output directory tools ----
 # N.B. unlike most standalones these are exported as they are useful in both
@@ -244,56 +247,74 @@
 
 #' Get the file path of the current script
 #'
-#' Gives you the file input path regardless of whether you are running the
-#' script in rstudio, knitr or on the console.
+#' Finds the input document during knitting, the active saved RStudio
+#' document, or the current sourced or command-line script.
 #'
-#' @return the file path of the currently executed script or an error if the
-#' command is executed outside of a script.
+#' @return The absolute input path. When outside a script, warns and returns
+#' the working directory.
 #' @keywords internal
 #' @concept output
 #' @export
 #' @unit
-#' .this_script()
+#' script = tempfile(fileext = ".R")
+#' writeLines("script_path = .this_script()", script)
+#' script_env = new.env()
+#' source(script, local = script_env)
+#' testthat::expect_identical(script_env$script_path, fs::path_abs(script))
 .this_script = function() {
-  if (.is_knitting()) {
-    return(knitr::current_input(dir = TRUE))
-  }
-  if (requireNamespace("rstudioapi", quietly = TRUE)) {
-    if (.is_running_in_chunk()) {
-      return(fs::path_abs(rstudioapi::getSourceEditorContext()$pat))
+  if (.is_knitting() && requireNamespace("knitr", quietly = TRUE)) {
+    input = knitr::current_input(dir = TRUE)
+    if (isTRUE(nzchar(input, keepNA = TRUE))) {
+      return(fs::path_abs(input))
     }
-    # in a .R script in R studio
-    tmp = try(rstudioapi::getActiveDocumentContext()$path)
-    if (tmp != "") {
-      return(fs::path_abs(tmp))
-    }
-  } else {
-    # No rstudioapi
   }
 
-  # command line with a file parameter
-  cmdArgs = commandArgs(trailingOnly = FALSE)
-  needle = "--file="
-  match = grep(needle, cmdArgs)
-  if (length(match) > 0) {
-    # Rscript
-    return(fs::path_abs(sub(needle, "", cmdArgs[match])))
-  } else {
-    # 'source'd via R console
-    tryCatch(
-      {
-        if (sys.frames()[[1]]$ofile != "") {
-          return(fs::path_abs(sys.frames()[[1]]$ofile))
-        }
-      },
-      error = function(e) {
-        return(fs::path_abs(getwd()))
-      }
-    )
+  editor = .rstudio_script_path()
+  if (!is.null(editor)) {
+    return(editor)
   }
+
+  for (frame in rev(seq_len(sys.nframe() - 1L))) {
+    caller = sys.function(frame)
+    context = sys.frame(frame)
+    input = NULL
+    if (identical(caller, base::source)) {
+      input = context$ofile
+    } else if (identical(caller, base::sys.source)) {
+      input = context$file
+    }
+    if (is.character(input) && isTRUE(nzchar(input, keepNA = TRUE))) {
+      root = context$owd
+      if (is.null(root)) root = getwd()
+      return(fs::path_abs(input, start = root))
+    }
+  }
+
+  args = commandArgs(trailingOnly = FALSE)
+  end = match("--args", args, nomatch = length(args) + 1L)
+  file_arg = grep("^--file=", args[seq_len(end - 1L)], value = TRUE)
+  input = sub("^--file=", "", file_arg)
+  if (length(input) && nzchar(input[[1L]]) && input[[1L]] != "-") {
+    return(fs::path_abs(input[[1L]]))
+  }
+
   warning("not running in a script.", call. = FALSE)
-  return(fs::path_abs(getwd()))
+  fs::path_abs(getwd())
 }
+
+.rstudio_script_path = function() {
+  if (!requireNamespace("rstudioapi", quietly = TRUE) || !rstudioapi::isAvailable()) {
+    return(NULL)
+  }
+
+  context = tryCatch(rstudioapi::getActiveDocumentContext(), error = function(e) NULL)
+  path = context$path
+  if (!identical(context$id, "#console") && isTRUE(nzchar(path, keepNA = TRUE))) {
+    return(fs::path_abs(path))
+  }
+  NULL
+}
+
 
 #' Check if the current code is being executed during document knitting
 #'
@@ -315,13 +336,5 @@
 #' TRUE is being knitted OR running in chunk in RStudio
 #' FALSE if not interactive or interactive but in console in RStudio
 .is_running_in_chunk = function() {
-  .is_knitting() ||
-    if (requireNamespace("rstudioapi", quietly = TRUE)) {
-      isTRUE(try(
-        rstudioapi::getActiveDocumentContext()$id != "#console" &
-          rstudioapi::getActiveDocumentContext()$path %>% stringr::str_ends("Rmd")
-      ))
-    } else {
-      FALSE
-    }
+  .is_knitting() || isTRUE(grepl("\\.Rmd$", .rstudio_script_path(), ignore.case = TRUE))
 }

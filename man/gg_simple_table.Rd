@@ -9,13 +9,13 @@ gg_simple_table(df, pts = 8, font = "sans", unwrapped = FALSE)
 \arguments{
 \item{df}{the dataframe with the table data. Column names will become headings}
 
-\item{pts}{text size in points}
+\item{pts}{text size in points (default \code{`8`})}
 
-\item{font}{the font family}
+\item{font}{the font family (default \code{`"sans"`})}
 
 \item{unwrapped}{\itemize{
 \item set this to TRUE if you want to add to a patchwork and use patchwork::wrap_plots(p,list(table))
-}}
+} (default \code{`FALSE`})}
 }
 \value{
 A gtable object (i.e. a grob) optionally wrapped as a patchwork plot.
@@ -25,7 +25,7 @@ A simple table as a ggplot patchwork object, no customisation allowed
 }
 \examples{
 if (FALSE) {
-  gg_simple_table(tibble::tibble(x=c(1,2,3),y=c(5,4,3)),pts=10)
+  gg_simple_table(tibble::tibble(x = c(1, 2, 3), y = c(5, 4, 3)), pts = 10)
 }
 }
 \concept{ggplot}

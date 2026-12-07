@@ -13,7 +13,7 @@ vignette: >
 knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 library(ggrrr)
-out = outputter(tempdir(check = TRUE),datedFile = FALSE,datedSubdirectory = FALSE)
+out = ggrrr::outputter(tempdir(check = TRUE),datedFile = FALSE,datedSubdirectory = FALSE)
 ```
 
 # Create a table from a tibble
@@ -21,36 +21,36 @@ out = outputter(tempdir(check = TRUE),datedFile = FALSE,datedSubdirectory = FALS
 This is a wrapper 
 
 ```{r}
-simpleTable = tibble(
+simpleTable = dplyr::tibble(
   Type = c("apples","pears","bananas"),
   Quantity = c(21,34,15)
 )
 
-tmp = simpleTable %>% hux_default_layout() %>% hux_save_as(out("t1"), std_size$third)
+tmp = simpleTable %>% ggrrr::hux_default_layout() %>% ggrrr::hux_save_as(out("t1"), std_size$third)
 tmp
 ```
 
 ```{r}
-summary = diamonds %>% filter(cut %in% c("Fair","Good")) %>% group_by(cut,color,clarity) %>% summarise(
-  `average size (carat)` = sprintf("%1.2f [%1.2f \u2014 %1.2f]", mean(carat), mean(carat)-1.96*sd(carat), mean(carat)+1.96*sd(carat)),
-  `median price` = sprintf_list("%1.0f [%1.0f \u2014 %1.0f]", quantile(price, c(0.5,0.25,0.75)))
+summary = diamonds %>% dplyr::filter(cut %in% c("Fair","Good")) %>% dplyr::group_by(cut,color,clarity) %>% dplyr::summarise(
+  `average size (carat)` = sprintf("%1.2f [%1.2f \u2014 %1.2f]", mean(carat), mean(carat)-1.96*stats::sd(carat), mean(carat)+1.96*stats::sd(carat)),
+  `median price` = ggrrr::sprintf_list("%1.0f [%1.0f \u2014 %1.0f]", stats::quantile(price, c(0.5,0.25,0.75))),
+  .groups = "drop_last"
 )
 
 
 
-table = summary %>% hux_tidy(colGroupVars = vars(cut), rowGroupVars = vars(color, clarity))
+table = summary %>% ggrrr::hux_tidy(colGroupVars = dplyr::vars(cut), rowGroupVars = dplyr::vars(color, clarity))
 table
 ```
 
 ```{r}
 # this saves the table into a multipage pdf and multiple png files (one per page). This is based on a full A4 page size, minus margins which demonstrates the overflow onto 
 # a second page.
-table %>% hux_default_layout(defaultFontSize = 8) %>% hux_save_as(out("multipage_t2"), std_size$full)
+table %>% ggrrr::hux_default_layout(defaultFontSize = 8) %>% ggrrr::hux_save_as(out("multipage_t2"), std_size$full)
 
 ```
 
 ```{r}
 fs::dir_tree(out(),glob="*/multipage*")
 ```
-
 

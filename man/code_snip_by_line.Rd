@@ -11,11 +11,11 @@ code_snip_by_line(type, filename, starts = 1, ends = Inf, sep = "\\n...\\n")
 
 \item{filename}{The source code filename}
 
-\item{starts}{a vector of start indices ( as line numbers )}
+\item{starts}{a vector of start indices ( as line numbers ) (default \code{`1`})}
 
-\item{ends}{a vector of end indices ( as line numbers )}
+\item{ends}{a vector of end indices ( as line numbers ) (default \code{`Inf`})}
 
-\item{sep}{a separator}
+\item{sep}{a separator (default \code{`"\\n...\\n"`})}
 }
 \value{
 a formatted string based on the file

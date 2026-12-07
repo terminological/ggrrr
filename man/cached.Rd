@@ -49,6 +49,6 @@ environmental factors are accounted for in \code{...}
 colName = "Petal.Width"
 {
   iris[[colName]]
-} \%>\% cached(iris, colName, .prefix="example", .cache=tempdir())
+} \%>\% cached(iris, colName, .prefix = "example", .cache = tempdir())
 }
 \concept{cache}

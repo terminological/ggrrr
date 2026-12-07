@@ -22,18 +22,18 @@ variables.}
 require the code re-running.}
 
 \item{.nocache}{an option to defeat the cacheing which can be set globally as
-\code{options("cache.disable"=TRUE)}}
+\code{options("cache.disable"=TRUE)} (default \code{`getOption("cache.disable", default = FALSE)`})}
 
 \item{.cache}{the location of the cache as a directory. May get its value
 from \code{getOption("cache.path")} or the default value which is
-\verb{rappdirs::user_cache_dir(<package_name>)}}
+\verb{rappdirs::user_cache_dir(<package_name>)} (default \code{`.cache_loc()`})}
 
 \item{.prefix}{(optional) a name of the operation so that you can namespace
 the cached files and do selective clean up operations on them with
-.cache_clear()}
+.cache_clear() (default \code{`"cached"`})}
 
 \item{.stale}{the length of time in days before considering cached data as
-stale.}
+stale. (default \code{`Inf`})}
 }
 \value{
 the output of \code{.expr} which will usually be a value
@@ -50,6 +50,7 @@ environmental factors are accounted for in \code{...}
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 
 # we use `rnorm` here to prove that the cache is working but in reality
 # you would normally only use something deterministic in `.expr`:

@@ -48,34 +48,34 @@ These functions allow generic list behaviour.
 
 \item \code{$}: Subset a \code{struct_list}
 
-\item \code{[}: Subset a \code{struct_list}
+\item \code{struct_list[]}: Subset a \code{struct_list}
 
-\item \code{`[`(struct_list) <- value}: Assign a subset to a \code{struct_list}
+\item \code{struct_list[] <- value}: Assign a subset to a \code{struct_list}
 
-\item \code{[[}: get a value from a \code{struct_list}
+\item \code{struct_list[[]]}: get a value from a \code{struct_list}
 
-\item \code{`[[`(struct_list) <- value}: set a single value in a \code{struct_list}
+\item \code{struct_list[[]] <- value}: set a single value in a \code{struct_list}
 
 }}
 \examples{
 
-x = struct(a=1,b=2,c=1:3,.class="test")
-y = struct(a=4,b=5,c=1:3,.class="test")
-z= tibble::tibble(a= 1:10, b=rep(c(x,y),5))
+x = struct(a = 1, b = 2, c = 1:3, .class = "test")
+y = struct(a = 4, b = 5, c = 1:3, .class = "test")
+z = tibble::tibble(a = 1:10, b = rep(c(x, y), 5))
 
 z$b
 
-c(x,y)
-c(rep(x,5),y)
-class(c(rep(x,5),rep(y,5))[[1]])
+c(x, y)
+c(rep(x, 5), y)
+class(c(rep(x, 5), rep(y, 5))[[1]])
 
-as.struct_list(list(x,y))
+as.struct_list(list(x, y))
 
 #' x = struct(a=1,b=2,c=1:3,.class="test")
-class(rep(c(x,y),5)[[1]]) == "test"
-class(rep(x,5))
+class(rep(c(x, y), 5)[[1]]) == "test"
+class(rep(x, 5))
 
-a = (rep(c(x,y),5))
+a = (rep(c(x, y), 5))
 a[[1]] = y
 a
 

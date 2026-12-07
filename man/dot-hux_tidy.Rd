@@ -26,9 +26,9 @@ rows are grouped}
 will be grouped}
 
 \item{missing}{If there is no content for a given rowGroup / colGroup
-combination then this character will be used as a placeholder}
+combination then this character will be used as a placeholder (default \code{`"—"`})}
 
-\item{na}{If there are NA contents then this character will be used.}
+\item{na}{If there are NA contents then this character will be used. (default \code{`"—"`})}
 
 \item{displayRedundantColumnNames}{if there is one column per column group
 the name of that column may be irrelevant (e.g. if there is a \code{col_name},
@@ -36,7 +36,7 @@ the name of that column may be irrelevant (e.g. if there is a \code{col_name},
 then the name of the column \code{value} is redundant and not displayed by
 default. However sometimes you want to display this if you have named it as
 something specific e.g. including the units. If there is more than one
-column per \code{colGroup} the column titles are needed and kept.}
+column per \code{colGroup} the column titles are needed and kept. (default \code{`FALSE`})}
 
 \item{...}{passed to \code{hux_default_layout()}}
 }

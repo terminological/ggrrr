@@ -8,7 +8,7 @@ hux_save_as(...)
 }
 \arguments{
 \item{...}{
-  Named arguments passed on to \code{\link[=.hux_save_as]{.hux_save_as}}\describe{
+  Additional named arguments passed on to \code{\link[=.hux_save_as]{.hux_save_as}}\describe{
     \item{\code{hux}}{the huxtable to save}
 \item{\code{filename}}{the filename, which may omit the extension}
 \item{\code{size}}{a \code{std_size} list entry}

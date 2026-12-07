@@ -23,23 +23,23 @@
 
 \item{filename}{the filename, which may omit the extension}
 
-\item{size}{a \code{std_size} list entry}
+\item{size}{a \code{std_size} list entry (default \code{`std_size$full`})}
 
-\item{maxWidth}{or the maximum width in inches}
+\item{maxWidth}{or the maximum width in inches (default \code{`size$width`})}
 
-\item{maxHeight}{and either the maximum height in inches}
+\item{maxHeight}{and either the maximum height in inches (default \code{`size$height`})}
 
-\item{aspectRatio}{or the minimum allowed aspect ratio}
+\item{aspectRatio}{or the minimum allowed aspect ratio (default \code{`maxWidth/maxHeight`})}
 
-\item{formats}{if the extension is omitted, all the formats described here will be saved. Currently supported outputs are "html","png","pdf","docx","xlsx"}
+\item{formats}{if the extension is omitted, all the formats described here will be saved. Currently supported outputs are "html","png","pdf","docx","xlsx" (default \code{`c("html", "docx")`})}
 
-\item{defaultFontSize}{the default font size}
+\item{defaultFontSize}{the default font size (default \code{`8`})}
 
-\item{sheetname}{if saving as an xlsx file.}
+\item{sheetname}{if saving as an xlsx file. (default \code{`fs::path_ext_remove(fs::path_file(filename))`})}
 
-\item{pdfConverter}{a function that takes an HTML fragment and returns a pdf file.}
+\item{pdfConverter}{a function that takes an HTML fragment and returns a pdf file. (default \code{`.print_html_with_chrome`})}
 
-\item{webfontFinder}{a function that takes a set of font families and returns a css webfonts directive}
+\item{webfontFinder}{a function that takes a set of font families and returns a css webfonts directive (default \code{`~return(list())`})}
 }
 \value{
 the output depends on if the function is called in a knitr session. It maybe the HTML or a link to the pdf output for example.
@@ -54,6 +54,10 @@ be included into a latex document for example.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
+
+testthat::skip_on_cran()
+
 hux = iris \%>\% huxtable::as_hux() \%>\%
   huxtable::theme_mondrian(font="Roboto")
 out = .hux_save_as(hux, tempfile())

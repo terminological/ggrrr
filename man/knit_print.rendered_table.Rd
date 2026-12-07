@@ -18,3 +18,4 @@ nothing - used for side effects
 Knit a rendered_table object
 }
 \concept{output}
+\keyword{internal}

@@ -15,7 +15,7 @@
 \item{expr}{an expression the value of which is to be cached.}
 
 \item{on_error}{a function that takes a single value (the error) and
-handles or rethrows it.}
+handles or rethrows it. (default \code{`function(e) {     stop("Initialising value failed:", e, call. = FALSE) }`})}
 }
 \value{
 the result of expr.
@@ -31,6 +31,7 @@ expression is evaluated in the environment it is first called in.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 fixed_rnorm = .singleton(rnorm(10))
 a = fixed_rnorm()
 b = fixed_rnorm()

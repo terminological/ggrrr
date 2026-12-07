@@ -11,7 +11,7 @@ reset_fonts(
 )
 }
 \arguments{
-\item{confirm}{set to TRUE to automatically confirm}
+\item{confirm}{set to TRUE to automatically confirm (default \code{`utils::askYesNo(msg = "Are you sure?", default = FALSE)`})}
 
 \item{web}{also clear webfont cache? (default FALSE)}
 

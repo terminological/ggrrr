@@ -13,7 +13,7 @@ rowwise_mutate(.data, ..., .onerror = function(e, ...) NA)
 to be evaluated are evaluated in only in the context of the current row - and
 are not vectorised. This does not support \link[dplyr:across]{dplyr::across} syntax.}
 
-\item{.onerror}{a function that is called for}
+\item{.onerror}{a function that is called for (default \code{`function(e, ...) NA`})}
 }
 \value{
 a dataframe the same length as input with additional or altered columns
@@ -27,42 +27,52 @@ I expect them to be.
 }
 \examples{
 # calculations are scoped only to current row. Hence max(x) == x always:
-iris \%>\% rowwise_mutate(
-  widths = Sepal.Width+max(Petal.Width),
-  lengths = Sepal.Length+max(Petal.Length),
-  tmp = tibble::tibble(a=1, b=2)) \%>\%
-dplyr::glimpse()
+iris \%>\%
+  rowwise_mutate(
+    widths = Sepal.Width + max(Petal.Width),
+    lengths = Sepal.Length + max(Petal.Length),
+    tmp = tibble::tibble(a = 1, b = 2)
+  ) \%>\%
+  dplyr::glimpse()
 
 # This is different to standard dplyr behaviour when the additional tibble
 # column is considered. standard dplyr rowwise does something unexpected:
-iris \%>\% dplyr::rowwise() \%>\% dplyr::mutate(
-  widths = Sepal.Width+max(Petal.Width),
-  lengths = Sepal.Length+max(Petal.Length),
-  tmp = tibble::tibble(a=1, b=2)) \%>\%
-dplyr::glimpse()
-
-withCallingHandlers({
-
- # As expressions are not vectorised we can use normal if ... else ... statements
- # and errors can be handled and default values provided.
- iris \%>\% rowwise_mutate(
-    tmp = if (Petal.Width > 2.0) stop("error message: ",Petal.Width) else Petal.Width,
-    .onerror = function(e) -Petal.Width
+iris \%>\%
+  dplyr::rowwise() \%>\%
+  dplyr::mutate(
+    widths = Sepal.Width + max(Petal.Width),
+    lengths = Sepal.Length + max(Petal.Length),
+    tmp = tibble::tibble(a = 1, b = 2)
   ) \%>\%
   dplyr::glimpse()
 
-  # The default values
-  # are evaluated in the same context as the original expression, but only are
-  # defaults for all the columns so makes most sense when a default value is given
+withCallingHandlers(
+  {
+    # As expressions are not vectorised we can use normal if ... else ... statements
+    # and errors can be handled and default values provided.
+    iris \%>\%
+      rowwise_mutate(
+        tmp = if (Petal.Width > 2.0) stop("error message: ", Petal.Width) else Petal.Width,
+        .onerror = function(e) -Petal.Width
+      ) \%>\%
+      dplyr::glimpse()
 
-  iris \%>\% rowwise_mutate(
-    tmp = if (Petal.Width > 2.0) stop("too wide petals: ",Petal.Width) else Petal.Width,
-    tmp2 = if (Sepal.Width > 4) stop("too wide sepals: ",Sepal.Width) else Sepal.Width,
-    .onerror = function(e) Inf
-  ) \%>\%
-  dplyr::glimpse()
+    # The default values
+    # are evaluated in the same context as the original expression, but only are
+    # defaults for all the columns so makes most sense when a default value is given
 
-
-}, warning = function(e) {message(e); invokeRestart("muffleWarning")})
+    iris \%>\%
+      rowwise_mutate(
+        tmp = if (Petal.Width > 2.0) stop("too wide petals: ", Petal.Width) else Petal.Width,
+        tmp2 = if (Sepal.Width > 4) stop("too wide sepals: ", Sepal.Width) else Sepal.Width,
+        .onerror = function(e) Inf
+      ) \%>\%
+      dplyr::glimpse()
+  },
+  warning = function(e) {
+    message(e)
+    invokeRestart("muffleWarning")
+  }
+)
 }
 \concept{tidydata}

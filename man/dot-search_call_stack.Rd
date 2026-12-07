@@ -9,7 +9,7 @@
 \arguments{
 \item{.class}{the class name to find}
 
-\item{nframe}{where to start the search}
+\item{nframe}{where to start the search (default \code{`sys.nframe() - 1`})}
 }
 \value{
 a \code{.class} object
@@ -23,6 +23,7 @@ dataframe parameters in tidy calls
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 
 h = function() {
  df = .search_call_stack(.class = "data.frame")

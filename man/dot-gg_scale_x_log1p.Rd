@@ -9,11 +9,11 @@
 \arguments{
 \item{...}{Other arguments passed on to \verb{scale_(x|y)_continuous()}}
 
-\item{n}{the number of major breaks}
+\item{n}{the number of major breaks (default \code{`5`})}
 
-\item{base}{the base for the logarithm}
+\item{base}{the base for the logarithm (default \code{`10`})}
 
-\item{sf}{significant figures}
+\item{sf}{significant figures (default \code{`2`})}
 }
 \value{
 a ggplot scale

@@ -16,7 +16,7 @@
 \arguments{
 \item{geom}{The \code{ggplot2} layer e.g. \code{ggplot2::GeomPoint}}
 
-\item{data}{the data you are going to plot - optional and will be inherited}
+\item{data}{the data you are going to plot - optional and will be inherited (default \code{`NULL`})}
 
 \item{mapping}{a mapping typically inherit from the higher level function call
 or augmented (see example)}
@@ -26,10 +26,10 @@ these are checked for their relevance to the \code{geom} before being passed on}
 
 \item{.default}{a list containing default aesthetics e.g.
 \code{list(colour='blue')} that can be overridden by the user if they supply a
-\code{...} or \code{mapping} aesthetic that overrides.}
+\code{...} or \code{mapping} aesthetic that overrides. (default \code{`list()`})}
 
 \item{.switch_fill}{do you want to use the colour aesthetic for fill for this
-layer. Most commonly I want to do this with ribbons.}
+layer. Most commonly I want to do this with ribbons. (default \code{`inherits(geom, "GeomRibbon")`})}
 }
 \value{
 a ggplot layer.
@@ -47,6 +47,7 @@ never want \code{inherit.aes} to be true.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 # top level function contains `...` and `mapping` extensions points:
 myPlot = function(data, formula, ..., mapping = .gg_check_for_aes(...)) {
 xCol = rlang::as_quosure(rlang::f_lhs(formula), env = rlang::caller_env())

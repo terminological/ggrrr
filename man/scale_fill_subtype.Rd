@@ -21,14 +21,14 @@ scale_fill_subtype(
 
 \item{...}{additional options to be passed to the major palette function, e.g. 'option="magma"', or to 'ggplot2::discrete_scale()', e.g. 'alpha=0.5'}
 
-\item{undefined}{If the number of sub-categories in the data is longer than defined in 'subclasses', the extra categories are assumed to be an set of "other" categories, which will be coloured using this base colour}
+\item{undefined}{If the number of sub-categories in the data is longer than defined in 'subclasses', the extra categories are assumed to be an set of "other" categories, which will be coloured using this base colour (default \code{`"#606060"`})}
 
 \item{lighten}{The factor by which to lighten the colour at each step of the subgrouping. If left blank this will calculate a fraction based on the number of levels of the subgroup.
-Otherwise if, e.g. 0.5 the first sub category will be the full saturation, the second 0.5 saturation, the third 0.25 saturation, the fourth 0.125 and so on.}
+Otherwise if, e.g. 0.5 the first sub category will be the full saturation, the second 0.5 saturation, the third 0.25 saturation, the fourth 0.125 and so on. (default \code{`NA`})}
 
-\item{na.value}{what colour for NA values.}
+\item{na.value}{what colour for NA values. (default \code{`"grey50"`})}
 
-\item{aesthetics}{this is a fill scale by default but can be used for colour by setting this to "color" or both as c("fill","color")}
+\item{aesthetics}{this is a fill scale by default but can be used for colour by setting this to "color" or both as c("fill","color") (default \code{`"fill"`})}
 }
 \value{
 a ggplot scale
@@ -44,15 +44,15 @@ library(tidyverse)
 
 # prep some data:
 data = ggplot2::diamonds \%>\%
-  dplyr::mutate(color_cut = sprintf("\%s (\%s)",color,cut)) \%>\%
-  dplyr::group_by(color,cut,color_cut) \%>\%
+  dplyr::mutate(color_cut = sprintf("\%s (\%s)", color, cut)) \%>\%
+  dplyr::group_by(color, cut, color_cut) \%>\%
   dplyr::count() \%>\%
   dplyr::ungroup() \%>\%
   dplyr::mutate(color_cut = ordered(color_cut))
 
 # work out the number of subgroups for each group:
 subgroups = data \%>\%
-  dplyr::select(color,cut) \%>\%
+  dplyr::select(color, cut) \%>\%
   dplyr::distinct() \%>\%
   dplyr::group_by(color) \%>\%
   dplyr::count() \%>\%
@@ -60,12 +60,15 @@ subgroups = data \%>\%
 
 # plot as a horizontal stacked bar chart using color brewer as the main
 # colour axis. N.b. having enough different colours here is important
-ggplot2::ggplot(data, ggplot2::aes(y=1,x=n, fill=color_cut, color=color_cut))+
-  ggplot2::geom_bar(stat="identity",orientation = "y")+
-  scale_fill_subtype(.palette = scales::brewer_pal,
-    palette="Accent", subclasses = subgroups)+
-  scale_colour_subtype(subclasses=subgroups)+
-  gg_hide_Y_axis()+
+ggplot2::ggplot(data, ggplot2::aes(y = 1, x = n, fill = color_cut, color = color_cut)) +
+  ggplot2::geom_bar(stat = "identity", orientation = "y") +
+  scale_fill_subtype(
+    .palette = scales::brewer_pal,
+    palette = "Accent",
+    subclasses = subgroups
+  ) +
+  scale_colour_subtype(subclasses = subgroups) +
+  gg_hide_Y_axis() +
   gg_narrow()
 }
 \concept{ggplot}

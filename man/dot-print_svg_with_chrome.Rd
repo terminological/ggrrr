@@ -15,13 +15,13 @@
 \arguments{
 \item{svgFile}{the input svg file}
 
-\item{pdfFile}{the output pdf file}
+\item{pdfFile}{the output pdf file (default \code{`tempfile(fileext = ".pdf")`})}
 
-\item{chromeBinary}{the location of chrome or chromium binary}
+\item{chromeBinary}{the location of chrome or chromium binary (default \code{`getOption("ggrrr.chrome", default = .find_chrome())`})}
 
-\item{maxWidth}{the maximum width of the output in inches}
+\item{maxWidth}{the maximum width of the output in inches (default \code{`NULL`})}
 
-\item{maxHeight}{the maximum height of the output in inches}
+\item{maxHeight}{the maximum height of the output in inches (default \code{`NULL`})}
 }
 \value{
 the pdf file path
@@ -34,6 +34,9 @@ Create a the same size as the SVG file using chrome or chromium
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
+
+testthat::skip_on_cran()
 
 tryCatch(.find_chrome(), error = function(e) testthat::skip())
 

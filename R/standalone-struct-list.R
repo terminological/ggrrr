@@ -4,13 +4,16 @@
 # last-updated: 2024-03-24
 # license: https://unlicense.org
 # imports:
-#    - knitr
-#    - pillar
-#    - purrr
-#    - rlang
-#    - tibble
-#    - utils
+#   - knitr
+#   - pillar
+#   - purrr
+#   - rlang
+#   - tibble
+#   - utils
+#   - magrittr
 # ---
+
+`%>%` = magrittr::`%>%`
 
 #' Create a structure.
 #'
@@ -27,8 +30,10 @@
 #' @concept structures
 #'
 #' @examples
-#' x = struct(a=1,b=2,c=1:3,.class="test")
-#' format.test = function(x,...) {sprintf("\"%d/%d [%d-%d]\"", x$a, x$b, min(x$c), max(x$c))}
+#' x = struct(a = 1, b = 2, c = 1:3, .class = "test")
+#' format.test = function(x, ...) {
+#'   sprintf("\"%d/%d [%d-%d]\"", x$a, x$b, min(x$c), max(x$c))
+#' }
 #' x # is a struct_list of length 1
 #' x[[1]] # is a struct of length 1
 #'
@@ -37,11 +42,11 @@
 #'
 #' x =
 #'   struct(
-#'     struct(a=1,b=2,c=1:3,.class="test"),
-#'     struct(a=2,b=3,c=4:5,.class="test")
+#'     struct(a = 1, b = 2, c = 1:3, .class = "test"),
+#'     struct(a = 2, b = 3, c = 4:5, .class = "test")
 #'   )
 #'
-#' tmp = lapply(1:10, function(x) struct(a=x,b=3,c=4:5,.class="test"))
+#' tmp = lapply(1:10, function(x) struct(a = x, b = 3, c = 4:5, .class = "test"))
 #' struct(tmp)
 #'
 struct = function(..., .class = NULL, .attr = list()) {
@@ -257,7 +262,7 @@ is.struct_list = function(x, .class = NULL) {
 
 .method_exists = function(.class, .method) {
   return(is.null(utils::getS3method(.method, .class, optional = TRUE)))
-  #return(.method %in% methods(class=.class))
+  # return(.method %in% methods(class=.class))
 }
 
 
@@ -361,8 +366,8 @@ type_sum.struct_list = function(x, ...) {
 
 #' @exportS3Method pillar::pillar_shaft
 #' @concept structures
-pillar_shaft.struct_list <- function(x, ...) {
-  out <- format.struct_list(x, ...)
+pillar_shaft.struct_list = function(x, ...) {
+  out = format.struct_list(x, ...)
   pillar::new_pillar_shaft_simple(out, align = "right")
 }
 
@@ -375,23 +380,23 @@ pillar_shaft.struct_list <- function(x, ...) {
 #'
 #' @examples
 #'
-#' x = struct(a=1,b=2,c=1:3,.class="test")
-#' y = struct(a=4,b=5,c=1:3,.class="test")
-#' z= tibble::tibble(a= 1:10, b=rep(c(x,y),5))
+#' x = struct(a = 1, b = 2, c = 1:3, .class = "test")
+#' y = struct(a = 4, b = 5, c = 1:3, .class = "test")
+#' z = tibble::tibble(a = 1:10, b = rep(c(x, y), 5))
 #'
 #' z$b
 #'
-#' c(x,y)
-#' c(rep(x,5),y)
-#' class(c(rep(x,5),rep(y,5))[[1]])
+#' c(x, y)
+#' c(rep(x, 5), y)
+#' class(c(rep(x, 5), rep(y, 5))[[1]])
 #'
-#' as.struct_list(list(x,y))
+#' as.struct_list(list(x, y))
 #'
 #' #' x = struct(a=1,b=2,c=1:3,.class="test")
-#' class(rep(c(x,y),5)[[1]]) == "test"
-#' class(rep(x,5))
+#' class(rep(c(x, y), 5)[[1]]) == "test"
+#' class(rep(x, 5))
 #'
-#' a = (rep(c(x,y),5))
+#' a = (rep(c(x, y), 5))
 #' a[[1]] = y
 #' a
 #'
@@ -526,12 +531,12 @@ rep.struct_list = function(x, ...) {
 #'   return(x$a)
 #' }
 #'
-#' `+.test` = function(e1,e2) {
+#' `+.test` = function(e1, e2) {
 #'   e1$a = e1$a + as.numeric(e2)
 #'   return(e1)
 #' }
 #'
-#' x = struct(a=1,b=2,c=1:3,.class="test")
+#' x = struct(a = 1, b = 2, c = 1:3, .class = "test")
 #'
 #' # TODO: needs debugging
 #' # x+3
@@ -583,13 +588,13 @@ rep.struct_list = function(x, ...) {
 #' @examples
 #' # example code
 #'
-#' abs.test = function(x,...) {
+#' abs.test = function(x, ...) {
 #'   x$a = abs(x$a)
 #'   return(x)
 #' }
 #'
-#' x = struct(a=-1,b=2,c=1:3,.class="test")
-#' y = struct(a=4,b=5,c=1:3,.class="test")
+#' x = struct(a = -1, b = 2, c = 1:3, .class = "test")
+#' y = struct(a = 4, b = 5, c = 1:3, .class = "test")
 #'
 #' abs.test(x[[1]])
 #'
@@ -610,17 +615,16 @@ rep.struct_list = function(x, ...) {
 #' @export
 #' @examples
 #'
-#' sum.test = function(..., na.rm=TRUE) {
+#' sum.test = function(..., na.rm = TRUE) {
 #'   # must use rlang::list2
 #'   l = rlang::list2(...)
 #'   return(purrr::reduce(l, `+.test`))
 #' }
 #'
-#' map_struct(1:10, ~ struct(a=.x,b=2,c=1:3,.class="test"))
+#' map_struct(1:10, ~ struct(a = .x, b = 2, c = 1:3, .class = "test"))
 #'
-#' min.test = function(..., na.rm=TRUE) {
+#' min.test = function(..., na.rm = TRUE) {
 #'   l = rlang::list2(...)
-#'
 #' }
 #'
 #' # class(sum(z$b))

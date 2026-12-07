@@ -19,15 +19,15 @@ code_snip(
 
 \item{filename}{the source code file}
 
-\item{startMatches}{a regex that matched start lines}
+\item{startMatches}{a regex that matched start lines (default \code{`"START"`})}
 
-\item{endMatches}{a regex that matches end lines}
+\item{endMatches}{a regex that matches end lines (default \code{`"END"`})}
 
-\item{includeStart}{is the regex inclusive of the start line or not}
+\item{includeStart}{is the regex inclusive of the start line or not (default \code{`FALSE`})}
 
-\item{includeEnd}{is the regex inclusive of the end line or not}
+\item{includeEnd}{is the regex inclusive of the end line or not (default \code{`FALSE`})}
 
-\item{sep}{a seperator}
+\item{sep}{a seperator (default \code{`"\\n...\\n"`})}
 }
 \value{
 a text string of the selected code

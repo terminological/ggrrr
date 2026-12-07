@@ -12,13 +12,13 @@
 )
 }
 \arguments{
-\item{lineSize}{the width of lines}
+\item{lineSize}{the width of lines (default \code{`0.5`})}
 
-\item{fontSizePts}{the size of labels and other on plot text in pts.}
+\item{fontSizePts}{the size of labels and other on plot text in pts. (default \code{`4 + lineSize * 8`})}
 
-\item{font}{the font family name}
+\item{font}{the font family name (default \code{`"Roboto"`})}
 
-\item{size}{the size of points (the default size aesthetic)}
+\item{size}{the size of points (the default size aesthetic) (default \code{`lineSize * 2`})}
 }
 \value{
 nothing
@@ -32,6 +32,7 @@ to get a single consistent look and feel.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 .gg_set_size_defaults(lineSize = 0.25)
 }\if{html}{\out{</div>}}
 }

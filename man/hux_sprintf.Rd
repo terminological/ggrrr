@@ -11,7 +11,7 @@ hux_sprintf(fmt, ..., na.text = "—")
 
 \item{...}{sprintf inputs}
 
-\item{na.text}{an string to replace NA values with.}
+\item{na.text}{an string to replace NA values with. (default \code{`"—"`})}
 }
 \value{
 a string value

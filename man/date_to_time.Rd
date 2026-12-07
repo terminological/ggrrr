@@ -13,9 +13,9 @@ date_to_time(
 \arguments{
 \item{dates}{a vector of dates to convert}
 
-\item{unit}{a specification of the unit of the resulting time series. Will be determined from periodicity of dates if not specified}
+\item{unit}{a specification of the unit of the resulting time series. Will be determined from periodicity of dates if not specified (default \code{`.day_interval(dates)`})}
 
-\item{day_zero}{the origin of the conversion. Defaults to the beginning of the COVID pandemic}
+\item{day_zero}{the origin of the conversion. Defaults to the beginning of the COVID pandemic (default \code{`getOption("day_zero", "2019-12-29")`})}
 }
 \value{
 a sequence of numeric time points as the number of periods since day zero

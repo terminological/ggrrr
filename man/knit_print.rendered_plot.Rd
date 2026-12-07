@@ -20,3 +20,4 @@ nothing - used for side effects
 Knit a rendered_plot object
 }
 \concept{output}
+\keyword{internal}

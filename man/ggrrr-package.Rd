@@ -6,7 +6,7 @@
 \alias{ggrrr-package}
 \title{ggrrr: Addressing Annoyances and Irritations}
 \description{
-\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
 Visualisation hacks, tabular data helpers, fonts, caching, tidy data functions. It is an swiss army knife, jack of all trades.
 }
@@ -22,6 +22,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Robert Challen \email{rob@terminolgical.co.uk} (\href{https://orcid.org/0000-0002-5504-7768}{ORCID})
+
+Authors:
+\itemize{
+  \item Robert Challen \email{rob@terminolgical.co.uk} (\href{https://orcid.org/0000-0002-5504-7768}{ORCID})
+}
 
 }
 \keyword{internal}

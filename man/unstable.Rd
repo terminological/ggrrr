@@ -7,9 +7,9 @@
 unstable(pkg = "ggrrr", org = "terminological")
 }
 \arguments{
-\item{pkg}{the package to load the unstable version of}
+\item{pkg}{the package to load the unstable version of (default \code{`"ggrrr"`})}
 
-\item{org}{the github organisation}
+\item{org}{the github organisation (default \code{`"terminological"`})}
 }
 \value{
 nothing

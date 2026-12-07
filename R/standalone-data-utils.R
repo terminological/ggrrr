@@ -4,13 +4,15 @@
 # last-updated: 2025-10-09
 # license: https://unlicense.org
 # imports:
-# - dplyr
-# - glue
-# - stats
-# - tibble
-# - utils
+#   - dplyr
+#   - glue
+#   - stats
+#   - tibble
+#   - utils
+#   - magrittr
 # ---
 
+`%>%` = magrittr::`%>%`
 #' Cut and label an integer valued quantity
 #'
 #' Deals with some annoying issues classifying integer data sets, such as ages, into groups. where you want to
@@ -29,8 +31,13 @@
 #' @concept tidydata
 #'
 #' @examples
-#' cut_integer(stats::rbinom(20,20,0.5), c(5,10,15))
-#' cut_integer(floor(stats::runif(100,-10,10)), cut_points = c(2,3,4,6), lower_limit=0, upper_limit=10)
+#' cut_integer(stats::rbinom(20, 20, 0.5), c(5, 10, 15))
+#' cut_integer(
+#'   floor(stats::runif(100, -10, 10)),
+#'   cut_points = c(2, 3, 4, 6),
+#'   lower_limit = 0,
+#'   upper_limit = 10
+#' )
 cut_integer = function(
   x,
   cut_points,

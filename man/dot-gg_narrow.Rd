@@ -7,7 +7,7 @@
 .gg_narrow(ang = 90)
 }
 \arguments{
-\item{ang}{the angle for the x labels}
+\item{ang}{the angle for the x labels (default \code{`90`})}
 }
 \value{
 a theme

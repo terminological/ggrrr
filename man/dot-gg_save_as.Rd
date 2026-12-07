@@ -19,35 +19,35 @@
 \arguments{
 \item{plot}{a ggplot}
 
-\item{filename}{base of target filename (excluding extension).}
+\item{filename}{base of target filename (excluding extension). (default \code{`tempfile()`})}
 
-\item{size}{a standard size see \code{std_size}}
+\item{size}{a standard size see \code{std_size} (default \code{`std_size$half`})}
 
-\item{maxWidth}{maximum width in inches}
+\item{maxWidth}{maximum width in inches (default \code{`size$width`})}
 
-\item{maxHeight}{maximum height in inches}
+\item{maxHeight}{maximum height in inches (default \code{`size$height`})}
 
-\item{aspectRatio}{defaults to maxWidth/maxHeight}
+\item{aspectRatio}{defaults to maxWidth/maxHeight (default \code{`maxWidth/maxHeight`})}
 
-\item{formats}{some of svg, png, pdf, Rdata, eps, ...}
+\item{formats}{some of svg, png, pdf, Rdata, eps, ... (default \code{`getOption("ggrrr.formats", default = c("svg", "png", "pdf"))`})}
 
 \item{webfontFinder}{a function that takes a plot and returns a properly
 formatted css specification for webfonts in the plot. This is for internal
-use and does not need to be changed.}
+use and does not need to be changed. (default \code{`~return(list())`})}
 
 \item{...}{
-  Named arguments passed on to \code{\link[svglite:svglite]{svglite::svglite}}\describe{
+  Additional named arguments passed on to \code{\link[svglite:svglite]{svglite::svglite}}\describe{
     \item{\code{pointsize}}{Default point size.}
-\item{\code{standalone}}{Produce a standalone svg file? If \code{FALSE}, omits
+\item{\code{standalone}}{Produce a standalone svg file? If FALSE, omits
 xml header and default namespace.}
 \item{\code{id}}{A character vector of ids to assign to the generated SVG's. If
 creating more SVG files than supplied ids the exceeding SVG's will not have
 an id tag and a warning will be thrown.}
 \item{\code{fix_text_size}}{Should the width of strings be fixed so that it doesn't
 change between svg renderers depending on their font rendering? Defaults to
-\code{TRUE}. If \code{TRUE} each string will have the \code{textLength} CSS property set
+TRUE. If TRUE each string will have the textLength CSS property set
 to the width calculated by systemfonts and
-\code{lengthAdjust='spacingAndGlyphs'}. Setting this to \code{FALSE} can be
+lengthAdjust='spacingAndGlyphs'. Setting this to FALSE can be
 beneficial for heavy post-processing that may change content or style of
 strings, but may lead to inconsistencies between strings and graphic
 elements that depend on the dimensions of the string (e.g. label borders
@@ -56,10 +56,10 @@ and background).}
 size. Useful for getting the right sizing at the dimension that you
 need.}
 \item{\code{always_valid}}{Should the svgfile be a valid svg file while it is being
-written to? Setting this to \code{TRUE} will incur a considerable performance
-hit (>50\% additional rendering time) so this should only be set to \code{TRUE}
+written to? Setting this to TRUE will incur a considerable performance
+hit (>50% additional rendering time) so this should only be set to TRUE
 if the file is being parsed while it is still being written to.}
-\item{\code{file}}{Identical to \code{filename}. Provided for backward compatibility.}
+\item{\code{file}}{Identical to filename. Provided for backward compatibility.}
 }}
 }
 \value{
@@ -88,6 +88,7 @@ webfont support, and editable SVG or PDF.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 .gg_pedantic(fontSize = 6)
 p = ggplot2::ggplot(mtcars, ggplot2::aes(mpg, wt, colour=as.factor(cyl))) +
   ggplot2::geom_point()

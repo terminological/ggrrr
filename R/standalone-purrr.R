@@ -40,8 +40,8 @@
 #
 # nocov start
 
-map <- function(.x, .f, ...) {
-  .f <- .wrap_with_progress(
+map = function(.x, .f, ...) {
+  .f = .wrap_with_progress(
     .f,
     ...,
     .total = length(.x),
@@ -50,33 +50,33 @@ map <- function(.x, .f, ...) {
   lapply(.x, .f, ...)
 }
 
-walk <- function(.x, .f, ...) {
+walk = function(.x, .f, ...) {
   map(.x, .f, ...)
   invisible(.x)
 }
 
-map_lgl <- function(.x, .f, ...) {
+map_lgl = function(.x, .f, ...) {
   .rlang_purrr_map_mold(.x, .f, logical(1), ...)
 }
-map_int <- function(.x, .f, ...) {
+map_int = function(.x, .f, ...) {
   .rlang_purrr_map_mold(.x, .f, integer(1), ...)
 }
-map_dbl <- function(.x, .f, ...) {
+map_dbl = function(.x, .f, ...) {
   .rlang_purrr_map_mold(.x, .f, double(1), ...)
 }
-map_chr <- function(.x, .f, ...) {
+map_chr = function(.x, .f, ...) {
   .rlang_purrr_map_mold(.x, .f, character(1), ...)
 }
 
-.rlang_purrr_map_mold <- function(.x, .f, .mold, ...) {
-  .f <- .wrap_with_progress(
+.rlang_purrr_map_mold = function(.x, .f, .mold, ...) {
+  .f = .wrap_with_progress(
     .f,
     ...,
     .total = length(.x),
     .user_env = rlang::caller_env(2)
   )
-  out <- vapply(.x, .f, .mold, ..., USE.NAMES = FALSE)
-  names(out) <- names(.x)
+  out = vapply(.x, .f, .mold, ..., USE.NAMES = FALSE)
+  names(out) = names(.x)
   out
 }
 
@@ -87,7 +87,7 @@ map_chr <- function(.x, .f, ...) {
   .total = NULL,
   .user_env
 ) {
-  .f <- rlang::as_function(.f, env = rlang::global_env())
+  .f = rlang::as_function(.f, env = rlang::global_env())
   if (!isFALSE(.progress)) {
     id = cli::cli_progress_bar(
       auto_terminate = TRUE,
@@ -107,39 +107,39 @@ map_chr <- function(.x, .f, ...) {
   }
 }
 
-map2 <- function(.x, .y, .f, ...) {
-  .f <- .wrap_with_progress(
+map2 = function(.x, .y, .f, ...) {
+  .f = .wrap_with_progress(
     .f,
     ...,
     .total = length(.x),
     .user_env = rlang::caller_env(1)
   )
-  out <- mapply(.f, .x, .y, MoreArgs = list(...), SIMPLIFY = FALSE)
+  out = mapply(.f, .x, .y, MoreArgs = list(...), SIMPLIFY = FALSE)
   if (length(out) == length(.x)) {
-    set_names(out, names(.x))
+    rlang::set_names(out, names(.x))
   } else {
-    set_names(out, NULL)
+    rlang::set_names(out, NULL)
   }
 }
-map2_lgl <- function(.x, .y, .f, ...) {
+map2_lgl = function(.x, .y, .f, ...) {
   as.vector(map2(.x, .y, .f, ...), "logical")
 }
-map2_int <- function(.x, .y, .f, ...) {
+map2_int = function(.x, .y, .f, ...) {
   as.vector(map2(.x, .y, .f, ...), "integer")
 }
-map2_dbl <- function(.x, .y, .f, ...) {
+map2_dbl = function(.x, .y, .f, ...) {
   as.vector(map2(.x, .y, .f, ...), "double")
 }
-map2_chr <- function(.x, .y, .f, ...) {
+map2_chr = function(.x, .y, .f, ...) {
   as.vector(map2(.x, .y, .f, ...), "character")
 }
-imap <- function(.x, .f, ...) {
+imap = function(.x, .f, ...) {
   map2(.x, names(.x) %||% seq_along(.x), .f, ...)
 }
 
-pmap <- function(.l, .f, ...) {
-  args <- .rlang_purrr_args_recycle(.l)
-  .f <- .wrap_with_progress(
+pmap = function(.l, .f, ...) {
+  args = .rlang_purrr_args_recycle(.l)
+  .f = .wrap_with_progress(
     .f,
     ...,
     .total = length(args[[1]]),
@@ -157,57 +157,57 @@ pmap <- function(.l, .f, ...) {
   )
 }
 
-.rlang_purrr_args_recycle <- function(args) {
-  lengths <- map_int(args, length)
-  n <- max(lengths)
+.rlang_purrr_args_recycle = function(args) {
+  lengths = map_int(args, length)
+  n = max(lengths)
 
   stopifnot(all(lengths == 1L | lengths == n))
-  to_recycle <- lengths == 1L
-  args[to_recycle] <- map(args[to_recycle], function(x) rep.int(x, n))
+  to_recycle = lengths == 1L
+  args[to_recycle] = map(args[to_recycle], function(x) rep.int(x, n))
 
   args
 }
 
-keep <- function(.x, .f, ...) {
+keep = function(.x, .f, ...) {
   .x[.rlang_purrr_probe(.x, .f, ...)]
 }
-discard <- function(.x, .p, ...) {
-  sel <- .rlang_purrr_probe(.x, .p, ...)
+discard = function(.x, .p, ...) {
+  sel = .rlang_purrr_probe(.x, .p, ...)
   .x[is.na(sel) | !sel]
 }
-map_if <- function(.x, .p, .f, ...) {
-  matches <- .rlang_purrr_probe(.x, .p)
-  .x[matches] <- map(.x[matches], .f, ...)
+map_if = function(.x, .p, .f, ...) {
+  matches = .rlang_purrr_probe(.x, .p)
+  .x[matches] = map(.x[matches], .f, ...)
   .x
 }
-.rlang_purrr_probe <- function(.x, .p, ...) {
-  if (is_logical(.p)) {
+.rlang_purrr_probe = function(.x, .p, ...) {
+  if (rlang::is_logical(.p)) {
     stopifnot(length(.p) == length(.x))
     .p
   } else {
-    .p <- rlang::as_function(.p, env = rlang::global_env())
+    .p = rlang::as_function(.p, env = rlang::global_env())
     map_lgl(.x, .p, ...)
   }
 }
 
-compact <- function(.x) {
+compact = function(.x) {
   .x[as.logical(lengths(.x))]
 }
 
-transpose <- function(.l) {
+transpose = function(.l) {
   if (!length(.l)) {
     return(.l)
   }
 
-  inner_names <- names(.l[[1]])
+  inner_names = names(.l[[1]])
 
   if (is.null(inner_names)) {
-    fields <- seq_along(.l[[1]])
+    fields = seq_along(.l[[1]])
   } else {
-    fields <- set_names(inner_names)
-    .l <- map(.l, function(x) {
+    fields = rlang::set_names(inner_names)
+    .l = map(.l, function(x) {
       if (is.null(names(x))) {
-        set_names(x, inner_names)
+        rlang::set_names(x, inner_names)
       } else {
         x
       }
@@ -216,54 +216,58 @@ transpose <- function(.l) {
 
   # This way missing fields are subsetted as `NULL` instead of causing
   # an error
-  .l <- map(.l, as.list)
+  .l = map(.l, as.list)
 
   map(fields, function(i) {
     map(.l, .subset2, i)
   })
 }
 
-every <- function(.x, .p, ...) {
-  .p <- rlang::as_function(.p, env = rlang::global_env())
+every = function(.x, .p, ...) {
+  .p = rlang::as_function(.p, env = rlang::global_env())
 
   for (i in seq_along(.x)) {
-    if (!rlang::is_true(.p(.x[[i]], ...))) return(FALSE)
+    if (!rlang::is_true(.p(.x[[i]], ...))) {
+      return(FALSE)
+    }
   }
   TRUE
 }
-some <- function(.x, .p, ...) {
-  .p <- rlang::as_function(.p, env = rlang::global_env())
+some = function(.x, .p, ...) {
+  .p = rlang::as_function(.p, env = rlang::global_env())
 
   for (i in seq_along(.x)) {
-    if (rlang::is_true(.p(.x[[i]], ...))) return(TRUE)
+    if (rlang::is_true(.p(.x[[i]], ...))) {
+      return(TRUE)
+    }
   }
   FALSE
 }
-negate <- function(.p) {
-  .p <- rlang::as_function(.p, env = rlang::global_env())
+negate = function(.p) {
+  .p = rlang::as_function(.p, env = rlang::global_env())
   function(...) !.p(...)
 }
 
-reduce <- function(.x, .f, ..., .init) {
-  f <- function(x, y) .f(x, y, ...)
+reduce = function(.x, .f, ..., .init) {
+  f = function(x, y) .f(x, y, ...)
   Reduce(f, .x, init = .init)
 }
-reduce_right <- function(.x, .f, ..., .init) {
-  f <- function(x, y) .f(y, x, ...)
+reduce_right = function(.x, .f, ..., .init) {
+  f = function(x, y) .f(y, x, ...)
   Reduce(f, .x, init = .init, right = TRUE)
 }
-accumulate <- function(.x, .f, ..., .init) {
-  f <- function(x, y) .f(x, y, ...)
+accumulate = function(.x, .f, ..., .init) {
+  f = function(x, y) .f(x, y, ...)
   Reduce(f, .x, init = .init, accumulate = TRUE)
 }
-accumulate_right <- function(.x, .f, ..., .init) {
-  f <- function(x, y) .f(y, x, ...)
+accumulate_right = function(.x, .f, ..., .init) {
+  f = function(x, y) .f(y, x, ...)
   Reduce(f, .x, init = .init, right = TRUE, accumulate = TRUE)
 }
 
-detect <- function(.x, .f, ..., .right = FALSE, .p = is_true) {
-  .p <- rlang::as_function(.p, env = rlang::global_env())
-  .f <- rlang::as_function(.f, env = rlang::global_env())
+detect = function(.x, .f, ..., .right = FALSE, .p = rlang::is_true) {
+  .p = rlang::as_function(.p, env = rlang::global_env())
+  .f = rlang::as_function(.f, env = rlang::global_env())
 
   for (i in .rlang_purrr_index(.x, .right)) {
     if (.p(.f(.x[[i]], ...))) {
@@ -272,9 +276,9 @@ detect <- function(.x, .f, ..., .right = FALSE, .p = is_true) {
   }
   NULL
 }
-detect_index <- function(.x, .f, ..., .right = FALSE, .p = is_true) {
-  .p <- rlang::as_function(.p, env = rlang::global_env())
-  .f <- rlang::as_function(.f, env = rlang::global_env())
+detect_index = function(.x, .f, ..., .right = FALSE, .p = rlang::is_true) {
+  .p = rlang::as_function(.p, env = rlang::global_env())
+  .f = rlang::as_function(.f, env = rlang::global_env())
 
   for (i in .rlang_purrr_index(.x, .right)) {
     if (.p(.f(.x[[i]], ...))) {
@@ -283,15 +287,15 @@ detect_index <- function(.x, .f, ..., .right = FALSE, .p = is_true) {
   }
   0L
 }
-.rlang_purrr_index <- function(x, right = FALSE) {
-  idx <- seq_along(x)
+.rlang_purrr_index = function(x, right = FALSE) {
+  idx = seq_along(x)
   if (right) {
-    idx <- rev(idx)
+    idx = rev(idx)
   }
   idx
 }
 
-list_c <- function(x) {
+list_c = function(x) {
   rlang::inject(c(!!!x))
 }
 

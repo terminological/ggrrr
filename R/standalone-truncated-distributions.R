@@ -17,8 +17,8 @@
 # distr must be an expression from rlang::enexpr
 .distfn = function(distr, type = c("p", "q", "r")) {
   if (is.character(distr)) {
-    distname <- distr
-    distname <- paste(type, distname, sep = "")
+    distname = distr
+    distname = paste(type, distname, sep = "")
     pkg = rlang::caller_env()
   } else {
     if (!is.function(eval(distr))) {
@@ -164,10 +164,10 @@
       } else if (x_left[i] == x_right[i]) {
         rep(x_left[i], n)
       } else {
-        runif(n, x_left[i], x_right[i])
+        stats::runif(n, x_left[i], x_right[i])
       }
     } else {
-      qfn(runif(n, q_left[i], q_right[i]), ...)
+      qfn(stats::runif(n, q_left[i], q_right[i]), ...)
     }
   })
 

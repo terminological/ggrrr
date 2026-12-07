@@ -9,15 +9,12 @@
 \arguments{
 \item{fmt}{a sprintf format string}
 
-\item{...}{
-  Named arguments passed on to \code{\link[base:sprintf]{base::sprintf}}\describe{
-    \item{\code{...}}{values to be passed into \code{fmt}.  Only logical,
-    integer, real and character vectors are supported, but some coercion
-    will be done: see the \sQuote{Details} section. Up to 100.}
-\item{\code{trim,domain}}{see \code{\link[base]{gettext}}.}
-}}
+\item{sep}{a character to use a decimal point. (default \code{`getOption("OutDec", ".")`})}
 
-\item{sep}{a character to use a decimal point.}
+\item{...}{
+  Additional named arguments passed on to \code{\link[base:sprintf]{base::sprintf}}\describe{
+    \item{\code{trim,domain}}{see gettext.}
+}}
 }
 \value{
 the formatted string with decimal points as specified
@@ -33,9 +30,21 @@ not syntactially numbers.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
-.sprintf_dp("\%1.2f",1:3/3, sep="\u00B7")
-.sprintf_dp("\%1.2f-\%1.2f", 1:3/3, 1:3, sep="\u00B7")
-.sprintf_dp("\%s \%1.2f-\%1.2f", "A.1.2", 1:3/3, 1:3, sep="\u00B7")
+
+testthat::expect_equal(
+  .sprintf_dp("\%1.2f", 1:3 / 3, sep = "\u00B7"),
+  c("0·33", "0·67", "1·00")
+)
+
+testthat::expect_equal(
+  .sprintf_dp("\%1.2f-\%1.2f", 1:3 / 3, 1:3, sep = "\u00B7"),
+  c("0·33-1·00", "0·67-2·00", "1·00-3·00")
+)
+
+testthat::expect_equal(
+  .sprintf_dp("\%s \%1.2f-\%1.2f", "A.1.2", 1:3 / 3, 1:3, sep = "\u00B7"),
+  c("A.1.2 0·33-1·00", "A.1.2 0·67-2·00", "A.1.2 1·00-3·00")
+)
 }\if{html}{\out{</div>}}
 }
 

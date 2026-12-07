@@ -21,11 +21,11 @@
 
 \item{sdlogs}{a vector of log normal distribution sds}
 
-\item{weights}{a vector of weights}
+\item{weights}{a vector of weights (default \code{`rep(1, length(meanlogs))`})}
 
-\item{na.rm}{remove distributions with NA values for mean or sd}
+\item{na.rm}{remove distributions with NA values for mean or sd (default \code{`FALSE`})}
 
-\item{method}{one of \code{exact} (solve with uniroot), \code{samples} (random resampling), \code{moments} (Cornish Fisher approximation)}
+\item{method}{one of \code{exact} (solve with uniroot), \code{samples} (random resampling), \code{moments} (Cornish Fisher approximation) (default \code{`c("exact", "samples", "moments")`})}
 
 \item{...}{passed on to internal function, \code{seed=XXX} to fix random seed}
 }
@@ -40,6 +40,7 @@ A quantile function for a mixture of log normal distributions
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 .qmixlnorm(p=c(0.025,0.5,0.975), meanlogs=c(1,1.3,1.4), sdlogs=c(0.1,0.1,0.2))
 .qmixlnorm(p=c(0.025,0.5,0.975), meanlogs=c(1,1.3,1.4), sdlogs=c(0.1,0.1,0.2), method="samples")
 .qmixlnorm(p=c(0.025,0.5,0.975), meanlogs=c(1,1.3,1.4), sdlogs=c(0.1,0.1,0.2), method="moments")

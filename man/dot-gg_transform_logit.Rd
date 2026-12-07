@@ -7,7 +7,7 @@
 .gg_transform_logit(n = 5, ...)
 }
 \arguments{
-\item{n}{number of breas}
+\item{n}{number of breas (default \code{`5`})}
 
 \item{...}{not used}
 }
@@ -24,6 +24,7 @@ used directly but with ggplot (e.g. ggplot2::scale_y_continuous(trans =
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 tibble::tibble(pvalue = c(0.001, 0.05, 0.1), fold_change = 1:3) \%>\%
  ggplot2::ggplot(ggplot2::aes(fold_change , pvalue)) +
  ggplot2::geom_point() +

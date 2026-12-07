@@ -6,7 +6,7 @@
 #' colName = "Petal.Width"
 #' {
 #'   iris[[colName]]
-#' } %>% cached(iris, colName, .prefix="example", .cache=tempdir())
+#' } %>% cached(iris, colName, .prefix = "example", .cache = tempdir())
 cached = function(
   .expr,
   ...,
@@ -16,7 +16,7 @@ cached = function(
   .stale = getOption("cache.stale", default = Inf)
 ) {
   .cached(
-    .expr,
+    {{ .expr }},
     ...,
     .nocache = .nocache,
     .cache = .cache,
@@ -44,7 +44,7 @@ cache_delete_stale = function(
 #' @concept cache
 #' @export
 #' @examples
-#' cache_clear(.prefix="example", .cache=tempdir(), interactive=FALSE)
+#' cache_clear(.prefix = "example", .cache = tempdir(), interactive = FALSE)
 cache_clear = function(
   .cache = getOption("cache.dir", default = rappdirs::user_cache_dir("ggrrr")),
   .prefix = ".*",

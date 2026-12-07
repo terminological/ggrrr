@@ -18,3 +18,4 @@ nothing - used for side effects
 Print a rendered_plot object
 }
 \concept{output}
+\keyword{internal}

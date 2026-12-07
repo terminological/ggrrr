@@ -4,13 +4,17 @@
 # last-updated: 2025-09-23
 # license: https://unlicense.org
 # imports:
-#    - rappdirs
-#    - utils
-#    - rlang
-#    - stringr
-#    - fs
-#    - dplyr
+#   - rappdirs
+#   - utils
+#   - rlang
+#   - stringr
+#   - fs
+#   - dplyr
+#   - magrittr
 # ---
+
+`%>%` = magrittr::`%>%`
+
 
 # 2025-09-19: switched to rlang::hash - will probably invalidate existing caches
 
@@ -75,9 +79,9 @@
   .prefix = "cached",
   .stale = Inf
 ) {
-  # .expr2 = rlang::enquo(.expr)
   hash = rlang::list2(...)
-  code = deparse(substitute(.expr))
+  expr = rlang::enquo(.expr)
+  code = deparse(rlang::quo_get_expr(expr))
   md5code = rlang::hash(code)
 
   if (!stringr::str_ends(.cache, "/")) {
@@ -102,14 +106,14 @@
   if (file.exists(path)) {
     .cache_message("using cached item: ", path)
     obj = readRDS(path)
-    #assign(path, obj, envir=.arear.cache)
+    # assign(path, obj, envir=.arear.cache)
   } else {
     .cache_message("caching item: ", path)
-    obj = .expr #eval(.expr2)
+    obj = rlang::eval_tidy(expr)
     attr(obj, "cache-path") = path
     attr(obj, "cache-date") = Sys.time()
     saveRDS(obj, path)
-    #assign(path, obj, envir=.arear.cache)
+    # assign(path, obj, envir=.arear.cache)
   }
   return(obj)
 }
@@ -215,7 +219,9 @@
 ) {
   qualifier = basename(url) %>% stringr::str_extract("^[^?]*")
   if (!is.null(.extn)) {
-    qualifier = qualifier %>% fs::path_ext_remove() %>% fs::path_ext_set(.extn)
+    qualifier = qualifier %>%
+      fs::path_ext_remove() %>%
+      fs::path_ext_set(.extn)
   }
   md5 = rlang::hash(url)
   fname = paste0(md5, "-", qualifier)
@@ -235,7 +241,7 @@
   if (file.exists(path)) {
     .cache_message("using cached item: ", path)
     return(path)
-    #assign(path, obj, envir=.arear.cache)
+    # assign(path, obj, envir=.arear.cache)
   } else {
     .cache_message("downloading item: ", qualifier)
     utils::download.file(

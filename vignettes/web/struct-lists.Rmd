@@ -39,7 +39,7 @@ any error checking, and handles any vectorisation needed
 ```{r}
 
 new_HR = function(mid, lower, upper, p.value) {
-  return(struct(
+  return(ggrrr::struct(
     mid = mid,
     lower = lower,
     upper = upper,

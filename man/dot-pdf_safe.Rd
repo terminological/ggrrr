@@ -9,7 +9,7 @@
 \arguments{
 \item{label}{a UTF8 label}
 
-\item{alt}{alternative for the pdf device}
+\item{alt}{alternative for the pdf device (default \code{`label`})}
 }
 \value{
 the same string or a non UTF alternative if currently using the
@@ -29,6 +29,7 @@ context of a function example in a CRAN check.
 
 \section{Unit tests}{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{
+
 .pdf_safe("test")
 .pdf_safe("\u00B1\u221E")
 ggplot2::ggplot()+ggplot2::xlab(.pdf_safe("\u00B1\u221E"))

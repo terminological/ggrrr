@@ -3,10 +3,10 @@
 Data presentation and visualisation hacks.
 
 [![R-CMD-check](https://github.com/terminological/ggrrr/workflows/R-CMD-check/badge.svg)](https://github.com/terminological/ggrrr/actions)
-[![DOI](https://zenodo.org/badge/489738724.svg)](https://zenodo.org/badge/latestdoi/489738724)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7081454.svg)](https://doi.org/10.5281/zenodo.7081454)
 [![ggrrr status badge](https://terminological.r-universe.dev/badges/ggrrr)](https://terminological.r-universe.dev)
 
-see the [package documentation](https://terminological.github.io/ggrrr/docs/)
+see the [package documentation](https://terminological.github.io/ggrrr/)
 
 `ggrrr` is a repository of utility functions. It is not primarily designed to be
 installed, but rather as a source of standalone library files - ideally in 

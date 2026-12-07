@@ -11,7 +11,7 @@ sprintf_list(format, params, na.replace = "―")
 
 \item{params}{the inputs as a list (rather than as a set of individual numbers)}
 
-\item{na.replace}{a value to replace NA values with.}
+\item{na.replace}{a value to replace NA values with. (default \code{`"―"`})}
 }
 \value{
 the formatted string

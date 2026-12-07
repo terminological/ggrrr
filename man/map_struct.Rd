@@ -13,7 +13,7 @@ map_struct(.x, .f, ..., .progress = FALSE)
 
 \item{...}{additional parameters to  \code{.f} but anonymous function preferred}
 
-\item{.progress}{display a progress bar (logical or string name)}
+\item{.progress}{display a progress bar (logical or string name) (default \code{`FALSE`})}
 }
 \value{
 a \code{struct_list}

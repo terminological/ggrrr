@@ -9,7 +9,7 @@ as.struct_list(x, .class = NULL)
 \arguments{
 \item{x}{a list}
 
-\item{.class}{the type of structures in the list}
+\item{.class}{the type of structures in the list (default \code{`NULL`})}
 }
 \value{
 a structured list
