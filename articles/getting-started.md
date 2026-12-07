@@ -16,7 +16,7 @@ can be reused for other outputs in the same project.
 ``` r
 
 out <- ggrrr::outputter(tempfile("figures-"), datedFile = FALSE)
-#> directing output to: /tmp/Rtmp5Xjq26/figures-46c6414c003
+#> directing output to: /tmp/Rtmpb1UdYE/figures-454056ce9169
 plot <- ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) +
   ggplot2::geom_point() +
   ggrrr::gg_tiny_theme(font = "sans")

@@ -11,7 +11,7 @@ one format.
 ``` r
 
 out <- ggrrr::outputter(tempfile("tables-"), datedFile = FALSE)
-#> directing output to: /tmp/RtmpcN7kD1/tables-4707331e365a
+#> directing output to: /tmp/RtmpSti3bT/tables-458167c8b3f5
 stock <- data.frame(Type = c("Apples", "Pears"), Quantity = c(21, 34))
 table <- ggrrr::hux_default_layout(stock, defaultFont = "sans")
 #> Warning: The requested font(s): [sans], are not present on the system. Alternatives will be used.

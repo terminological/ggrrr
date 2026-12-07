@@ -71,7 +71,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Getting started</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/terminological/ggrrr/blob/main/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/terminological/ggrrr/blob/0.0.1/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>getting-started.Rmd</code></div>
     </div>
 
@@ -90,7 +90,7 @@ project with its declared dependencies.</p>
 be reused for other outputs in the same project.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu">ggrrr</span><span class="fu">::</span><span class="fu"><a href="../reference/outputter.html">outputter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="st">"figures-"</span><span class="op">)</span>, datedFile <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; directing output to: /tmp/Rtmp5Xjq26/figures-46c6414c003</span></span>
+<span><span class="co">#&gt; directing output to: /tmp/Rtmpb1UdYE/figures-454056ce9169</span></span>
 <span><span class="va">plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggrrr</span><span class="fu">::</span><span class="fu"><a href="../reference/gg_tiny_theme.html">gg_tiny_theme</a></span><span class="op">(</span>font <span class="op">=</span> <span class="st">"sans"</span><span class="op">)</span></span>
