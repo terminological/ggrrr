@@ -1,4 +1,3 @@
-testthat::expect_equal(rlang::hash(), "2c0a8a99dc147d5445c3b49d035665b2")
 # Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
   push:
