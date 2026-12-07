@@ -6,7 +6,7 @@ probability density function over that domain.
 ## Usage
 
 ``` r
-pwedge(q, a, log.p = FALSE)
+pwedge(q, a, log.p = FALSE, lower.tail = TRUE)
 ```
 
 ## Arguments
@@ -17,11 +17,21 @@ pwedge(q, a, log.p = FALSE)
 
 - a:
 
-  a gradient from -2 (left skewed) to 2 (right skewed)
+  The slope, from -2 to 2. Negative slopes put more mass near 0.
+  Positive slopes put more mass near 1.
 
 - log.p:
 
-  logical; if TRUE, probabilities p are given as log(p).
+  For `pwedge()`, return log probabilities if TRUE. For
+  [`qwedge()`](https://terminological.github.io/ggrrr/reference/qwedge.md),
+  interpret `p` as log probabilities if TRUE.
+
+- lower.tail:
+
+  logical; if TRUE (default), probabilities are `P[X<=x]` otherwise
+  `P[X>x]`. Retained for compatibility in
+  [`dwedge()`](https://terminological.github.io/ggrrr/reference/dwedge.md),
+  where it has no effect on the density.
 
 ## Value
 
@@ -38,9 +48,9 @@ the distribution.
 ``` r
 
 pwedge(seq(0,1,0.1), a=1)
-#>  [1] 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5
-dwedge(seq(0,1,0.1), a=1)
 #>  [1] 0.000 0.055 0.120 0.195 0.280 0.375 0.480 0.595 0.720 0.855 1.000
+dwedge(seq(0,1,0.1), a=1)
+#>  [1] 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5
 qwedge(c(0.25,0.5,0.75), a=-1)
 #> [1] 0.1771243 0.3819660 0.6339746
 

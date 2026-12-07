@@ -1,26 +1,16 @@
 # Structured lists
 
-Structured lists are a simple(r) and lighter weight alternative to
-`vctrs` from the `tidyverse` package. In `pkgutils` a `struct` is
-defined as a S3 class based on a named list of values that is managed as
-a single entity. E.g. a value and confidence limits. All `struct`s live
-in `struct_list`s allowing them to be part of data frames. This list of
-S3 classes/lists approach means that `struct`s need infrastructure to
-make sure they stay in the same format.
-
-``` r
-
-library(ggrrr)
-# devtools::load_all()
-```
-
-The aim of `struct_list` is to be transparent to the user and created in
-a package, but removing the overhead of managing data as lists of lists.
+A `struct` keeps related values together as one observation. A
+`struct_list` holds observations of the same class and can be used as a
+data-frame column. This example keeps a hazard ratio, interval and
+p-value together.
 
 ## Constructor
 
-As with `vctrs` the first step is to define a constructor function that
-performs any error checking, and handles any vectorisation needed
+Use a constructor to give each observation a class and the same fields.
+[`struct()`](https://terminological.github.io/ggrrr/reference/struct.md)
+returns a one-element `struct_list` that can be combined with other
+observations of the same class.
 
 ``` r
 
@@ -43,65 +33,62 @@ new_HR(1.2,0.8,1.6,0.8534)
 #> 1.20 [0.80 — 1.60] (P:0.853)
 ```
 
-Printing as a list of custom S3 object is handled by default using
-`tibble` and `pillar` packages.
+## Keep structures in a tibble
+
+A class-specific [`format()`](https://rdrr.io/r/base/format.html) method
+controls how the value appears in a tibble or a knitted table. The
+individual fields remain available for calculations.
 
 ``` r
 
+ratios <- tibble::tibble(
+  group = c("A", "B"),
+  HR = c(new_HR(1.2, 0.8, 1.6, 0.85), new_HR(1.5, 1.1, 1.9, 0.03))
+)
 
-df = tibble::tibble(
-  index = 1:5,
-  HR = rep(new_HR(1.2,0.8,1.6,0.8534),5)
-) 
-
-format(df)
-#> [1] "\033[38;5;246m# A tibble: 5 × 2\033[39m"                                                                       
-#> [2] "  index                           HR"                                                                          
-#> [3] "  \033[3m\033[38;5;246m<int>\033[39m\033[23m                       \033[3m\033[38;5;246m<HR[]>\033[39m\033[23m"
-#> [4] "\033[38;5;250m1\033[39m     1 1.20 [0.80 — 1.60] (P:0.853)"                                                    
-#> [5] "\033[38;5;250m2\033[39m     2 1.20 [0.80 — 1.60] (P:0.853)"                                                    
-#> [6] "\033[38;5;250m3\033[39m     3 1.20 [0.80 — 1.60] (P:0.853)"                                                    
-#> [7] "\033[38;5;250m4\033[39m     4 1.20 [0.80 — 1.60] (P:0.853)"                                                    
-#> [8] "\033[38;5;250m5\033[39m     5 1.20 [0.80 — 1.60] (P:0.853)"
+knitr::kable(ratios)
 ```
 
-and it will also print correctly using `knitr`s default
+| group | HR                             |
+|:------|:-------------------------------|
+| A     | 1.20 \[0.80 — 1.60\] (P:0.850) |
+| B     | 1.50 \[1.10 — 1.90\] (P:0.030) |
 
 ``` r
 
-knitr::kable(df)
+ratios$HR$mid
+#> [1] 1.2 1.5
 ```
 
-| index | HR                             |
-|------:|:-------------------------------|
-|     1 | 1.20 \[0.80 — 1.60\] (P:0.853) |
-|     2 | 1.20 \[0.80 — 1.60\] (P:0.853) |
-|     3 | 1.20 \[0.80 — 1.60\] (P:0.853) |
-|     4 | 1.20 \[0.80 — 1.60\] (P:0.853) |
-|     5 | 1.20 \[0.80 — 1.60\] (P:0.853) |
+## Transform the structures
+
+Use
+[`map_struct()`](https://terminological.github.io/ggrrr/reference/map_struct.md)
+when the function returns structures. In this example each item is
+rebuilt with the same class and an adjusted estimate.
 
 ``` r
 
-# but not directly with huxtable
-# huxtable::hux(df %>% dplyr::mutate(HR = format(HR)))
+adjusted <- ggrrr::map_struct(ratios$HR, function(x) {
+  new_HR(x$mid * 1.1, x$lower * 1.1, x$upper * 1.1, x$p.value)
+})
+adjusted$mid
+#> [1] 1.32 1.65
 ```
 
-As first class lists they can be manipulated with `purrr` functions, for
-extracting or manipulating values. If the value we expect back from a
-purrr::map is a `struct` just like
-[`purrr::map_dbl`](https://purrr.tidyverse.org/reference/map.html) and
-similar functions we use a `pkgutils::map_struct` function.
+[`map2_struct()`](https://terminological.github.io/ggrrr/reference/map2_struct.md)
+pairs each structure with a second input, such as an adjustment factor.
+[`pmap_struct()`](https://terminological.github.io/ggrrr/reference/pmap_struct.md)
+passes the fields of each structure as arguments to a function.
+
+## Use the standalone
 
 ``` r
 
-x = new_HR(1.2,0.8,1.6,0.8534)
-
-x$mid
-#> [1] 1.2
+pkgtools::use_standalone("terminological/ggrrr", "struct-list")
 ```
 
-``` r
-
-df$HR$mid
-#> [1] 1.2 1.2 1.2 1.2 1.2
-```
+The copied file supplies
+[`struct()`](https://terminological.github.io/ggrrr/reference/struct.md),
+[`as.struct_list()`](https://terminological.github.io/ggrrr/reference/as.struct_list.md)
+and the mapping functions under the same names.

@@ -99,9 +99,10 @@ gg_save_as(...)
 
 ## Value
 
-the output is an sensible default object that can be displayed given the
-context it is called in, for example if knitting an RMarkdown document a
-link to the png file for embedding, if latex a link to the pdf file.
+A rendered plot containing the original plot, its dimensions and paths
+to the requested files. When `"Rdata"` is requested, `rds` is the path
+to the saved plot object, which can be read with
+[`readRDS()`](https://rdrr.io/r/base/readRDS.html).
 
 ## Details
 
