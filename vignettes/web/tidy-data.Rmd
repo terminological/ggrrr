@@ -1,0 +1,80 @@
+---
+title: "Tidy data helpers"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Tidy data helpers}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Label integer bands
+
+Use `cut_integer()` for counts or whole-number ages. Each cut point is the
+first value in a new band. The result is an ordered factor with labels
+that show the integers included in each band.
+
+```{r}
+counts <- tibble::tibble(
+  site = c("North", "North", "South", "South"),
+  visits = c(2L, 6L, 4L, 12L)
+)
+counts <- dplyr::mutate(counts, band = ggrrr::cut_integer(visits, c(5, 10)))
+counts
+```
+
+## Preserve levels and add totals
+
+`bind_rows_with_factors()` keeps the combined levels when you bind tables
+whose factors were defined separately. In the grouped summary below,
+`summarise_with_totals()` adds a row for each site by repeating the same
+summary after removing the last grouping variable, `band`.
+
+```{r}
+north <- dplyr::filter(counts, site == "North") |> droplevels()
+south <- dplyr::filter(counts, site == "South") |> droplevels()
+combined <- ggrrr::bind_rows_with_factors(north, south)
+levels(combined$band)
+
+combined |>
+  dplyr::group_by(site, band) |>
+  ggrrr::summarise_with_totals(visits = sum(visits), .groups = "drop")
+```
+
+## Work with overlapping groups and individual rows
+
+Each formula in `intersecting_group_by()` defines a group. A row that meets
+both conditions appears twice, once under each label.
+
+```{r}
+counts |>
+  ggrrr::intersecting_group_by(
+    visits >= 5 ~ "At least five visits",
+    site == "South" ~ "South sites",
+    .colname = "subset"
+  )
+```
+
+Use `rowwise_mutate()` when an expression needs to run separately for each
+row, such as a calculation over a list column of measurements.
+`get_value_sets()` provides a quick summary of the resulting columns.
+
+```{r}
+samples <- tibble::tibble(site = c("North", "South"), values = list(c(2, 4), c(3, 6)))
+summary <- ggrrr::rowwise_mutate(samples, average = mean(values))
+summary
+ggrrr::get_value_sets(summary)$average
+```
+
+## Use the standalones
+
+```{r eval=FALSE}
+pkgtools::use_standalone("terminological/ggrrr", "tidy-utils")
+```
+
+This also imports `standalone-data-utils.R`, which supplies `cut_integer()`.
+If you only need integer bands, import `data-utils` on its own. The package
+functions used in the examples have the same names in the copied files.

@@ -1,74 +1,62 @@
 ---
-title: "Getting Started"
+title: "Getting started"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting Started}
+  %\VignetteIndexEntry{Getting started}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dev = "ragg_png")
+```
+
+You can use the exported functions from `ggrrr` to try the examples below.
+To reuse a group of utilities in an analysis or package, copy the
+corresponding standalone with `pkgtools::use_standalone()`. The copied
+code runs in your project with its declared dependencies.
+
+## Save a figure
+
+Choose a directory for the output and a size in inches from `std_size`.
+The path returned by `outputter()` can be reused for other outputs in the
+same project.
+
+```{r}
+out <- ggrrr::outputter(tempfile("figures-"), datedFile = FALSE)
+plot <- ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) +
+  ggplot2::geom_point() +
+  ggrrr::gg_tiny_theme(font = "sans")
+
+files <- ggrrr::gg_save_as(
+  plot, out("fuel-economy"),
+  size = ggrrr::std_size$third,
+  formats = c("png", "pdf")
 )
-
-library(tidyverse)
-library(ggrrr)
+basename(c(files$png, files$pdf))
 ```
 
-# File output
+Evaluate `plot` to display it in the current graphics device.
 
-determining where an output file when you may want date versioning.
+## Import the corresponding files
 
-```{r}
-
-# an output directory in the current project with date versioning in the filename itself
-# out = outputter(here::here("output"))
-# out("figure1.png")
-
-# an output directory in a temp directory which has versioned subdirectories
-out2 = outputter(normalizePath(tempdir(), mustWork = FALSE),datedSubdirectory = TRUE)
-out2("figure1.png")
-out2("supplementary1.xlsx",delete = TRUE)
-
-# unversioned files in temp directory
-out3 = outputter(normalizePath(tempdir(), mustWork = FALSE),datedSubdirectory = FALSE,datedFile = FALSE)
-out3("figure1.png")
-
-
+```{r eval=FALSE}
+pkgtools::use_standalone("terminological/ggrrr", "ggplot-utils")
+pkgtools::use_standalone("terminological/ggrrr", "file-output-utils")
 ```
 
-# Ggplot utilities
+In the copied files, use `.gg_tiny_theme()`, `.gg_save_as()` and
+`.outputter()` in place of the package calls. Importing
+`file-output-utils` also imports `directory-utils`.
 
-```{r}
+## Examples by task
 
-# set a range of defaults for graphs
-ggrrr::gg_pedantic(font = "Roboto")
-
-# Create a graph and save it to a png and pdf with near exact matches in output layout and to fit in a third A4 page
-plot = ggplot(diamonds, aes(x=carat,y=price,color = color))+geom_point()+annotate("label",x=2,y=10000,label="Hello")+labs(tag = "A")
-tmp = plot %>% gg_save_as(out2("diamonds1"), size = std_size$third)
-
-message("Files were saved as: \n",tmp$png,"\n",tmp$pdf)
-tmp
-```
-
-# Tabular data in ggplots
-
-A simple table
-
-```{r}
-tableExample = diamonds %>% 
-  mutate(size = cut(carat, breaks=c(-Inf,quantile(carat, probs = c(0.25,0.75)),Inf), labels=c("small","medium","large")) %>% as.factor()) %>%
-  group_by(size,cut) %>%
-  summarise(
-    N = n(),
-    depth = sprintf_list("%1.2f (IQR %1.2f \u2014 %1.2f)", quantile(depth,c(0.5,0.25,0.75))),
-    price = sprintf_list("%1.0f (IQR %1.0f \u2014 %1.0f)", quantile(price,c(0.5,0.25,0.75)))
-  )
-  
-
-tableExample %>% gg_simple_table(font = "Roboto")
-```
-
+| Task | Article |
+|---|---|
+| Resolve inputs and generate versioned output paths | [Project files and output paths](web/project-files.html) |
+| Style plots, format scales and place tables alongside figures | [Figure functions](web/figure-functions.html) |
+| Lay out grouped tables or export them to files | [Table functions](web/table-functions.html), [Other table formats](web/other-table-formats.html) |
+| Add subtotal rows, preserve factor levels or label integer bands | [Tidy data helpers](web/tidy-data.html) |
+| Keep an estimate and its bounds together in a data-frame column | [Structured lists](web/struct-lists.html) |
+| Save a calculation or download for reuse | [Caching functions](web/cache-functions.html) |
+| Work with reparameterised distributions or normal mixtures | [Distributions and normal mixtures](web/distributions.html) |

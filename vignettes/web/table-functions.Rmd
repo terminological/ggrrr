@@ -1,5 +1,5 @@
 ---
-title: 'Table functions'
+title: "Table functions"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Table functions}
@@ -7,50 +7,61 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-
-
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-library(tidyverse)
-library(ggrrr)
-out = ggrrr::outputter(tempdir(check = TRUE),datedFile = FALSE,datedSubdirectory = FALSE)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-# Create a table from a tibble
+## Lay out and annotate a table
 
-This is a wrapper 
+`hux_default_layout()` accepts a data frame or an existing huxtable.
+It applies a compact layout with horizontal rules and wrapped cells.
+Use the caption and footer helpers to add context and explain units.
 
 ```{r}
-simpleTable = dplyr::tibble(
-  Type = c("apples","pears","bananas"),
-  Quantity = c(21,34,15)
+stock <- data.frame(Type = c("Apples", "Pears", "Bananas"), Quantity = c(21, 34, 15))
+
+stock |>
+  ggrrr::hux_default_layout(defaultFont = "sans") |>
+  ggrrr::hux_set_caption("Stock on hand") |>
+  ggrrr::hux_set_footer("Quantities are counts of individual items.")
+```
+
+`hux_set_font()` changes the typeface and size of an existing table.
+`hux_insert_start()` inserts a row at the top, and `hux_bind_rows()` stacks
+tables with compatible columns.
+
+## Arrange a grouped summary
+
+Pass one summary row per combination of row and column groups to
+`hux_tidy()`. The row variables label the left margin, and the column
+variables form spanning headers across the top. Summarise observations
+before calling `hux_tidy()` if a combination occurs more than once.
+
+```{r}
+visits <- tibble::tribble(
+  ~site,   ~quarter, ~count, ~rate,
+  "North", "Q1",     12,     "30%",
+  "North", "Q2",     18,     "45%",
+  "South", "Q1",     10,     "25%",
+  "South", "Q2",     13,     "32%"
 )
 
-tmp = simpleTable %>% ggrrr::hux_default_layout() %>% ggrrr::hux_save_as(out("t1"), std_size$third)
-tmp
-```
-
-```{r}
-summary = diamonds %>% dplyr::filter(cut %in% c("Fair","Good")) %>% dplyr::group_by(cut,color,clarity) %>% dplyr::summarise(
-  `average size (carat)` = sprintf("%1.2f [%1.2f \u2014 %1.2f]", mean(carat), mean(carat)-1.96*stats::sd(carat), mean(carat)+1.96*stats::sd(carat)),
-  `median price` = ggrrr::sprintf_list("%1.0f [%1.0f \u2014 %1.0f]", stats::quantile(price, c(0.5,0.25,0.75))),
-  .groups = "drop_last"
+ggrrr::hux_tidy(
+  visits,
+  rowGroupVars = "site",
+  colGroupVars = "quarter",
+  defaultFont = "sans"
 )
-
-
-
-table = summary %>% ggrrr::hux_tidy(colGroupVars = dplyr::vars(cut), rowGroupVars = dplyr::vars(color, clarity))
-table
 ```
 
-```{r}
-# this saves the table into a multipage pdf and multiple png files (one per page). This is based on a full A4 page size, minus margins which demonstrates the overflow onto 
-# a second page.
-table %>% ggrrr::hux_default_layout(defaultFontSize = 8) %>% ggrrr::hux_save_as(out("multipage_t2"), std_size$full)
+Use `hux_nest_group()` to move a spanning row label onto a heading row.
+For file output, see [Other table formats](other-table-formats.html).
 
+## Use the standalone
+
+```{r eval=FALSE}
+pkgtools::use_standalone("terminological/ggrrr", "huxtable-utils")
 ```
 
-```{r}
-fs::dir_tree(out(),glob="*/multipage*")
-```
-
+The copied functions have a leading dot, for example
+`.hux_default_layout()`, `.hux_set_caption()` and `.hux_tidy()`.

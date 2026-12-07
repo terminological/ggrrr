@@ -9,12 +9,15 @@ qwedge(p, a, lower.tail = TRUE, log.p = FALSE)
 \arguments{
 \item{p}{vector of probabilities}
 
-\item{a}{a gradient from -2 (left skewed) to 2 (right skewed)}
+\item{a}{The slope, from -2 to 2. Negative slopes put more mass near 0.
+Positive slopes put more mass near 1.}
 
 \item{lower.tail}{logical; if TRUE (default), probabilities are \code{P[X<=x]}
-otherwise \code{P[X>x]}.}
+otherwise \code{P[X>x]}. Retained for compatibility in \code{dwedge()}, where it
+has no effect on the density.}
 
-\item{log.p}{logical; if TRUE, probabilities p are given as log(p).}
+\item{log.p}{For \code{pwedge()}, return log probabilities if TRUE.
+For \code{qwedge()}, interpret \code{p} as log probabilities if TRUE.}
 }
 \value{
 a vector of probabilities, quantiles, densities or samples.

@@ -491,9 +491,9 @@ window.onload = init;
 #' @inheritDotParams svglite::svglite -height -width -bg -web_fonts -system_fonts -user_fonts
 #'
 #' @keywords plot
-#' @return the output is an sensible default object that can be displayed given
-#'   the context it is called in, for example if knitting an RMarkdown document
-#'   a link to the png file for embedding, if latex a link to the pdf file.
+#' @return A rendered plot containing the original plot, its dimensions and
+#'   paths to the requested files. When `"Rdata"` is requested, `rds` is the path
+#'   to the saved plot object, which can be read with [readRDS()].
 #' @keywords internal
 #' @concept output
 #' @unit
@@ -525,9 +525,6 @@ window.onload = init;
   webfontFinder = ~ return(list()),
   ...
 ) {
-  webfontFinder = rlang::as_function(webfontFinder)
-  web_fonts = webfontFinder(plot)
-
   if ("formatted.table" %in% class(plot)) {
     # override width specifically for formatted tables
     maxWidth = attr(plot, "target.width")
@@ -561,15 +558,22 @@ window.onload = init;
     fs::path_ext_set(filename, extn)
   }
 
+  out = list(
+    plot = plot,
+    width = min(maxWidth, maxHeight * aspectRatio),
+    height = min(maxHeight, maxWidth / aspectRatio)
+  )
+
   if ("Rdata" %in% formats) {
-    saveRDS(plot, withExt("Rdata"))
     out$rds = withExt("Rdata")
+    saveRDS(plot, out$rds)
+    if (all(formats == "Rdata")) {
+      return(structure(out, class = "rendered_plot"))
+    }
   }
 
-  out = list()
-  out$plot = plot
-  out$width = min(maxWidth, maxHeight * aspectRatio)
-  out$height = min(maxHeight, maxWidth / aspectRatio)
+  webfontFinder = rlang::as_function(webfontFinder)
+  web_fonts = webfontFinder(plot)
 
   if ("svg" %in% formats) {
     svg_loc = withExt("svg")

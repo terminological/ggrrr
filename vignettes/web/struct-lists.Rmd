@@ -14,27 +14,16 @@ knitr::opts_chunk$set(
 )
 ```
 
-Structured lists are a simple(r) and lighter weight alternative to `vctrs` from
-the `tidyverse` package. In `pkgutils` a `struct` is defined as a S3 class based
-on a named list of values that is managed as a single entity. E.g. a value and
-confidence limits. All `struct`s live in `struct_list`s allowing them to be part
-of data frames. This list of S3 classes/lists approach means that `struct`s need
-infrastructure to make sure they stay in the same format. 
-
-
-```{r setup}
-library(ggrrr)
-# devtools::load_all()
-```
-
-
-The aim of `struct_list` is to be transparent to the user and created in a 
-package, but removing the overhead of managing data as lists of lists.
+A `struct` keeps related values together as one observation. A
+`struct_list` holds observations of the same class and can be used as a
+data-frame column. This example keeps a hazard ratio, interval and
+p-value together.
 
 ## Constructor
 
-As with `vctrs` the first step is to define a constructor function that performs
-any error checking, and handles any vectorisation needed 
+Use a constructor to give each observation a class and the same fields.
+`struct()` returns a one-element `struct_list` that can be combined with
+other observations of the same class.
 
 ```{r}
 
@@ -55,39 +44,43 @@ new_HR(1.2,0.8,1.6,0.8534)
 
 ```
 
-Printing as a list of custom S3 object is handled by default using `tibble` and
-`pillar` packages.
+## Keep structures in a tibble
+
+A class-specific `format()` method controls how the value appears in a
+tibble or a knitted table. The individual fields remain available for
+calculations.
 
 ```{r}
+ratios <- tibble::tibble(
+  group = c("A", "B"),
+  HR = c(new_HR(1.2, 0.8, 1.6, 0.85), new_HR(1.5, 1.1, 1.9, 0.03))
+)
 
-df = tibble::tibble(
-  index = 1:5,
-  HR = rep(new_HR(1.2,0.8,1.6,0.8534),5)
-) 
-
-format(df)
+knitr::kable(ratios)
+ratios$HR$mid
 ```
 
-and it will also print correctly using `knitr`s default 
+## Transform the structures
+
+Use `map_struct()` when the function returns structures. In this example
+each item is rebuilt with the same class and an adjusted estimate.
 
 ```{r}
-knitr::kable(df)
-# but not directly with huxtable
-# huxtable::hux(df %>% dplyr::mutate(HR = format(HR)))
+adjusted <- ggrrr::map_struct(ratios$HR, function(x) {
+  new_HR(x$mid * 1.1, x$lower * 1.1, x$upper * 1.1, x$p.value)
+})
+adjusted$mid
 ```
 
-As first class lists they can be manipulated with `purrr` functions, for 
-extracting or manipulating values. If the 
-value we expect back from a purrr::map is a `struct` just like `purrr::map_dbl`
-and similar functions we use a `pkgutils::map_struct` function.
+`map2_struct()` pairs each structure with a second input, such as an
+adjustment factor. `pmap_struct()` passes the fields of each structure
+as arguments to a function.
 
-```{r}
-x = new_HR(1.2,0.8,1.6,0.8534)
+## Use the standalone
 
-x$mid
+```{r eval=FALSE}
+pkgtools::use_standalone("terminological/ggrrr", "struct-list")
 ```
 
-
-```{r}
-df$HR$mid
-```
+The copied file supplies `struct()`, `as.struct_list()` and the mapping
+functions under the same names.

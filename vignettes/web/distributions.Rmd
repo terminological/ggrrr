@@ -1,0 +1,83 @@
+---
+title: "Distributions and normal mixtures"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Distributions and normal mixtures}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Specify a distribution on the original scale
+
+The reparameterised distributions follow R's naming convention. The
+prefixes `d`, `p`, `q` and `r` give the density or mass, cumulative
+probability, quantile and random draws, respectively.
+
+| Distribution | Function family | Parameters |
+|---|---|---|
+| Log-normal | `dlnorm2()`, `plnorm2()`, `qlnorm2()`, `rlnorm2()` | Mean and standard deviation on the original scale |
+| Gamma | `dgamma2()`, `pgamma2()`, `qgamma2()`, `rgamma2()` | Mean and standard deviation |
+| Negative binomial | `dnbinom2()`, `pnbinom2()`, `qnbinom2()`, `rnbinom2()` | Mean and standard deviation |
+| Beta | `dbeta2()`, `pbeta2()`, `qbeta2()`, `rbeta2()` | Mean probability and relative variability `kappa` |
+
+For example, if a positive measurement has a mean of 10 and a standard
+deviation of 3, work with those values throughout.
+
+```{r}
+limits <- ggrrr::qlnorm2(c(0.025, 0.975), mean = 10, sd = 3)
+limits
+ggrrr::plnorm2(limits, mean = 10, sd = 3)
+
+ggrrr::qgamma2(c(0.1, 0.9), mean = 10, sd = 3)
+ggrrr::qnbinom2(c(0.1, 0.9), mean = 10, sd = 5)
+ggrrr::qbeta2(c(0.1, 0.9), prob = 0.4, kappa = 0.2)
+```
+
+## Draw categories and wedge-distributed values
+
+`rbern()` returns logical draws. `rcategorical()` normalises the supplied
+weights and can return named categories as a factor. The wedge family
+includes `qwedge()` and `rwedge()` for quantiles and draws on the unit
+interval. A positive slope `a` tilts the density towards larger values.
+
+```{r}
+set.seed(36)
+ggrrr::rbern(6, prob = 0.4)
+ggrrr::rcategorical(6, prob = c(low = 1, middle = 3, high = 2), factor = TRUE)
+ggrrr::qwedge(c(0.25, 0.5, 0.75), a = 0.4)
+```
+
+## Combine normal distributions
+
+Use mixture quantiles when observations can come from more than one
+component. Specify a mean, standard deviation and optional weight for each
+component. The mixture CDF averages the component CDFs using their relative
+weights, and its quantiles come from the combined CDF.
+
+```{r}
+means <- c(8, 12)
+sds <- c(1, 2)
+weights <- c(1, 3)
+
+bounds <- ggrrr::qmixnorm(c(0.025, 0.5, 0.975), means, sds, weights)
+bounds
+round(ggrrr::pmixnorm(bounds, means, sds, weights), 3)
+```
+
+`pmixnorm()` and `qmixnorm()` are deprecated package aliases. For new code,
+import the mixture standalone and use `.pmixnorm()` and `.qmixnorm()`.
+
+## Use the standalones
+
+```{r eval=FALSE}
+pkgtools::use_standalone("terminological/ggrrr", "distributions")
+pkgtools::use_standalone("terminological/ggrrr", "mixture-distributions")
+```
+
+The distribution functions above keep their names in the copied file.
+The mixture standalone also supplies probability and quantile helpers for
+log-normal, gamma and beta mixtures.

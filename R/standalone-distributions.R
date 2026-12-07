@@ -21,11 +21,14 @@
 #' @param x vector of quantiles
 #' @param q vector of quantiles
 #' @param p vector of probabilities
-#' @param log logical; if TRUE, probabilities p are given as log(p).
-#' @param log.p logical; if TRUE, probabilities p are given as log(p).
+#' @param log Return the log density if TRUE.
+#' @param log.p For `pwedge()`, return log probabilities if TRUE.
+#'   For `qwedge()`, interpret `p` as log probabilities if TRUE.
 #' @param lower.tail logical; if TRUE (default), probabilities are `P[X<=x]`
-#'   otherwise `P[X>x]`.
-#' @param a a gradient from -2 (left skewed) to 2 (right skewed)
+#'   otherwise `P[X>x]`. Retained for compatibility in `dwedge()`, where it
+#'   has no effect on the density.
+#' @param a The slope, from -2 to 2. Negative slopes put more mass near 0.
+#'   Positive slopes put more mass near 1.
 #' @return a vector of probabilities, quantiles, densities or samples.
 #' @name wedge
 #' @concept distributions
@@ -45,18 +48,22 @@ NULL
 #' @inherit wedge
 #' @concept distributions
 #' @export
-pwedge = function(q, a, log.p = FALSE) {
+pwedge = function(q, a, log.p = FALSE, lower.tail = TRUE) {
   a = rep(a, length.out = length(q))
-  b = (1 - a / 2)
-  y = dplyr::case_when(
+  probability = if (lower.tail) {
+    q * (1 - a * (1 - q) / 2)
+  } else {
+    (1 - q) * (1 + a * q / 2)
+  }
+  probability = dplyr::case_when(
     a > 2 | a < -2 ~ NaN,
     q < 0 | q > 1 ~ NaN,
-    TRUE ~ a * q + b
+    TRUE ~ probability
   )
   if (log.p) {
-    return(log(y))
+    return(log(probability))
   }
-  return(y)
+  probability
 }
 
 #' @inherit wedge
@@ -64,19 +71,15 @@ pwedge = function(q, a, log.p = FALSE) {
 #' @export
 dwedge = function(x, a, lower.tail = TRUE, log = FALSE) {
   a = rep(a, length.out = length(x))
-  b = (1 - a / 2)
-  y = dplyr::case_when(
+  density = dplyr::case_when(
     a > 2 | a < -2 ~ NaN,
     x < 0 | x > 1 ~ NaN,
-    TRUE ~ a / 2 * x^2 + b * x
+    TRUE ~ 1 + a * (x - 0.5)
   )
-  if (!lower.tail) {
-    y = 1 - y
-  }
   if (log) {
-    return(log(y))
+    return(log(density))
   }
-  return(y)
+  density
 }
 
 #' @inherit wedge
@@ -84,24 +87,24 @@ dwedge = function(x, a, lower.tail = TRUE, log = FALSE) {
 #' @export
 qwedge = function(p, a, lower.tail = TRUE, log.p = FALSE) {
   a = rep(a, length.out = length(p))
-  b = (1 - a / 2)
   if (log.p) {
-    p = exp(p)
-  }
-  if (!lower.tail) {
+    p = if (lower.tail) exp(p) else -expm1(p)
+  } else if (!lower.tail) {
     p = 1 - p
   }
-  x = dplyr::case_when(
+
+  # Solve the quadratic CDF using the form without subtracting close roots.
+  b = 1 - a / 2
+  discriminant = (1 - p) * b^2 + p * (1 + a / 2)^2
+  dplyr::case_when(
     a > 2 | a < -2 ~ NaN,
     p < 0 | p > 1 ~ NaN,
-    TRUE ~
-      ifelse(
-        a > 0,
-        -(b / a) + sqrt(2 * p / a + (b^2) / (a^2)),
-        -(b / a) - sqrt(2 * p / a + (b^2) / (a^2))
-      )
+    is.na(a) ~ a,
+    p == 0 ~ 0,
+    p == 1 ~ 1,
+    a == 0 ~ p,
+    TRUE ~ 2 * p / (b + sqrt(pmax(0, discriminant)))
   )
-  return(x)
 }
 
 #' @inherit wedge

@@ -45,9 +45,9 @@ if the file is being parsed while it is still being written to.}
 }}
 }
 \value{
-the output is an sensible default object that can be displayed given
-the context it is called in, for example if knitting an RMarkdown document
-a link to the png file for embedding, if latex a link to the pdf file.
+A rendered plot containing the original plot, its dimensions and
+paths to the requested files. When \code{"Rdata"} is requested, \code{rds} is the path
+to the saved plot object, which can be read with \code{\link[=readRDS]{readRDS()}}.
 }
 \description{
 Saves a ggplot object to disk at a set physical size. Allows specific maximum dimensions

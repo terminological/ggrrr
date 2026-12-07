@@ -9,7 +9,8 @@ rwedge(n, a)
 \arguments{
 \item{n}{number of observations}
 
-\item{a}{a gradient from -2 (left skewed) to 2 (right skewed)}
+\item{a}{The slope, from -2 to 2. Negative slopes put more mass near 0.
+Positive slopes put more mass near 1.}
 }
 \value{
 a vector of probabilities, quantiles, densities or samples.

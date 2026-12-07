@@ -85,19 +85,13 @@ p2
 
 ## Fixed sizes for save
 
-Previewing ggplots in RStudio resizes the plot to fit the windows, scaling the labels independently of the plot. 
-This is annoying when you are designing a plot for publication and the label sizes change with the size of the overall image.
-`ggrrr` can force ggplot to render it at the size it will be printed at. In doing so it produces both a PNG and PDF output which will be
-(very nearly) identical. It also by default saves an .Rdata of the ggplot object allowing later adjustment.
+Use `gg_save_as()` to render a plot at its intended publication size. It
+writes SVG, PNG and PDF by default. Save the plot separately with
+`saveRDS()` if you want to adjust it later.
 
 ```{r}
-f = out("figure1")
-tmp = p2 %>% 
-  ggrrr::gg_save_as(out("figure1"),size = std_size$two_third)
-```
-
-```{r}
-as.character(tmp)
+files <- ggrrr::gg_save_as(p2, out("figure1"), size = ggrrr::std_size$two_third)
+basename(c(files$svg, files$png, files$pdf))
 ```
 
 In general journals don't like this mixture of figures and tables however simple tables are also good to add as annotations to a plot. 
@@ -129,7 +123,40 @@ rendered to the correct width.
 
 ```{r}
 
-ggrrr::gg_formatted_table(tableExample, tableWidthInches = 4, font = "Roboto", fontSize = 8) %>%
-  ggrrr::gg_save_as(maxWidth=4)
+formatted <- ggrrr::gg_formatted_table(
+  tableExample, tableWidthInches = 4, font = "Roboto", fontSize = 8
+)
+files <- ggrrr::gg_save_as(formatted, out("formatted-table"), formats = "png")
+basename(files$png)
 ```
 
+
+## Format probability and count axes
+
+The percentage scales display proportions as percentages without
+rescaling the data. For a probability axis with more room near zero and
+one, use a logit scale on values strictly between zero and one. Use a
+log-one-plus scale for non-negative counts that can include zero.
+
+```{r}
+rates <- data.frame(group = c("A", "B", "C"), rate = c(0.04, 0.25, 0.8))
+ggplot2::ggplot(rates, ggplot2::aes(group, rate)) +
+  ggplot2::geom_col() +
+  ggrrr::scale_y_percent()
+```
+
+`scale_colour_consistent()` and `scale_fill_consistent()` reuse a discrete
+palette from a reference plot. Use them when comparing panels that
+contain different subsets of the same categories.
+
+## Use the standalone
+
+```{r eval=FALSE}
+pkgtools::use_standalone("terminological/ggrrr", "ggplot-utils")
+```
+
+The copied file supplies helpers such as `.gg_pedantic()`,
+`.gg_hide_legend()`, `.gg_layer()` and `.gg_scale_y_percent()`.
+`gg_simple_table()`, `gg_formatted_table()` and `gg_watermark()` are
+provided by the package. For figure export from copied files, see
+[Project files and output paths](project-files.html).

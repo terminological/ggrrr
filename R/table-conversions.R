@@ -109,7 +109,7 @@ as.long_format_table.data.frame = function(
     textWidths = tidy %>%
       dplyr::mutate(w = systemfonts::string_width(strings = label, family = fontName)) %>%
       dplyr::summarise(w = max(w), .by = col) %>%
-      pull(w)
+      dplyr::pull(w)
     colWidths = textWidths / sum(textWidths)
   }
 
