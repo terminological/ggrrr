@@ -32,7 +32,7 @@ library(ggrrr)
 out = outputter(normalizePath(tempdir(), mustWork = FALSE),datedFile = FALSE,datedSubdirectory = FALSE)
 ```
 
-    ## directing output to: /tmp/Rtmp1WFLAQ
+    ## directing output to: /tmp/Rtmp07gyLs
 
 ## Opinionated defaults for figures
 

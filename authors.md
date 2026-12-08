@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/terminological/ggrrr/blob/0.0.1/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/terminological/ggrrr/blob/main/DESCRIPTION)
 
 Challen R (2026). *ggrrr: Addressing Annoyances and Irritations*. R
 package version 0.0.1,

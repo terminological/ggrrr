@@ -6,13 +6,13 @@ articles:
   web/distributions: web/distributions.html
   web/figure-functions: web/figure-functions.html
   web/font-functions: web/font-functions.html
-  getting-started: getting-started.html
+  ggrrr: ggrrr.html
   web/other-table-formats: web/other-table-formats.html
   web/project-files: web/project-files.html
   web/struct-lists: web/struct-lists.html
   web/table-functions: web/table-functions.html
   web/tidy-data: web/tidy-data.html
-last_built: 2026-12-07T23:23Z
+last_built: 2026-12-08T09:50Z
 urls:
   reference: https://terminological.github.io/ggrrr/reference
   article: https://terminological.github.io/ggrrr/articles

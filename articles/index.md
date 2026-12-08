@@ -11,7 +11,7 @@
 - [Font
   functions](https://terminological.github.io/ggrrr/articles/web/font-functions.md):
 - [Getting
-  started](https://terminological.github.io/ggrrr/articles/getting-started.md):
+  started](https://terminological.github.io/ggrrr/articles/ggrrr.md):
 - [Other table
   formats](https://terminological.github.io/ggrrr/articles/web/other-table-formats.md):
 - [Project files and output

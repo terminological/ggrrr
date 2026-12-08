@@ -23,7 +23,7 @@ dir.create(input)
 writeLines(c("site,count", "North,12"), file.path(input, "counts.csv"))
 
 files <- ggrrr::.inputter(input)
-#> finding input from: /tmp/RtmpcvL4lz/project-45c260ea0d08/input
+#> finding input from: /tmp/Rtmplh2uNV/project-45b727ee5c67/input
 read.csv(files("counts.csv"))
 #>    site count
 #> 1 North    12
@@ -47,12 +47,12 @@ instead, or `datedFile = FALSE` for stable filenames.
 
 output <- ggrrr::here("output", projRoot = project)
 dated <- ggrrr::outputter(output, datedSubdirectory = TRUE)
-#> directing output to: /tmp/RtmpcvL4lz/project-45c260ea0d08/output
+#> directing output to: /tmp/Rtmplh2uNV/project-45b727ee5c67/output
 stable <- ggrrr::outputter(output, datedFile = FALSE)
-#> directing output to: /tmp/RtmpcvL4lz/project-45c260ea0d08/output
+#> directing output to: /tmp/Rtmplh2uNV/project-45b727ee5c67/output
 
 fs::path_rel(dated("summary.csv"), start = project)
-#> output/2026-12-07/summary.csv
+#> output/2026-12-08/summary.csv
 write.csv(data.frame(total = 12), stable("summary.csv"), row.names = FALSE)
 basename(stable("summary.csv"))
 #> [1] "summary.csv"

@@ -49,5 +49,5 @@ overwrite existing files)
 out = outputter("~/output",datedSubdirectory=TRUE)
 #> directing output to: ~/output
 out("file.png")
-#> ~/output/2026-12-07/file.png
+#> ~/output/2026-12-08/file.png
 ```
